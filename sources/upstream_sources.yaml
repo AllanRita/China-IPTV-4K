@@ -1,0 +1,19 @@
+# Research register only. These are NOT automatically imported or republished.
+# Public availability is not proof of retransmission rights or global playback.
+sources:
+  - id: cs3306-iptv-sources
+    url: https://github.com/cs3306/IPTV-Sources
+    status: review_required
+    note: Community aggregator; verify upstream licensing and channel-level rights before use.
+  - id: hujingguang-chinaiptv
+    url: https://github.com/hujingguang/ChinaIPTV
+    status: review_required
+    note: Community list; contains mixed regions and time-limited signed URLs.
+  - id: peterhchina-iptv
+    url: https://github.com/peterHchina/iptv
+    status: review_required
+    note: Separate IPv4/IPv6 lists; reachability depends on viewer network.
+  - id: iptv-org-china
+    url: https://iptv-org.github.io/iptv/countries/cn.m3u
+    status: review_required
+    note: Open channel directory; verify each stream source and channel rights independently.
