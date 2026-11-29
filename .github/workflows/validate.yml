@@ -2,7 +2,7 @@ name: Validate IPTV playlists
 on:
   workflow_dispatch:
   push:
-    paths: ["playlists/**", "scripts/**", ".github/workflows/validate.yml"]
+    paths: ["playlists/**", "scripts/**", "config/**", ".github/workflows/validate.yml"]
   schedule:
     - cron: "17 4 * * *"
 permissions:
@@ -15,5 +15,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install ffprobe
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
       - name: Validate M3U syntax and prevent credential leaks
         run: python scripts/validate_m3u.py
+      - name: Probe curated stream entries
+        run: python scripts/check_streams.py
