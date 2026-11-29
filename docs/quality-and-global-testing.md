@@ -1,0 +1,17 @@
+# Quality gates and global testing
+
+## 4K definition
+A stream is labelled 4K only when ffprobe reads a video stream of at least 3840x2160. A channel name, logo, URL suffix, or upstream label is not evidence. Upscaling is not native 4K.
+
+## Playback validation
+- Syntax validation is not playback validation.
+- HTTP 200 is not proof that media segments decode.
+- ffprobe must identify a video stream and its dimensions.
+- Long-play testing (at least 30 minutes) is a separate manual/automated soak test.
+- A single GitHub-hosted runner only tests its own egress region.
+
+## Global reachability
+To make a global claim, run the same probes from independent, authorized runners in North America, Europe, East Asia, and Southeast Asia. Record timestamp, runner region, DNS/TLS result, first-packet time, probe result, and observed resolution. Do not mark a channel globally available when only one region passed.
+
+## Rights and privacy
+Only publish sources with a documented official/public authorization basis. Publicly accessible URLs and open-source playlist repositories do not themselves grant rights to retransmit the video. Never publish credentials, cookies, signed URLs, private playlists, or DRM-protected stream extraction.
