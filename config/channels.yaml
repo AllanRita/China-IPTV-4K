@@ -1,0 +1,16 @@
+quality:
+  preferred_resolution: "3840x2160"
+  allow_upscale_as_4k: false
+  require_explicit_4k_evidence: true
+availability:
+  require_authorized_or_official_source: true
+  global_regions_to_test: [North America, Europe, East Asia, Southeast Asia]
+  note: "A single GitHub Actions runner cannot establish global reachability."
+failure_policy:
+  consecutive_failures_before_quarantine: 3
+  quarantine_before_removal: true
+  single_failure_deletes_source: false
+categories:
+  - {id: cctv, name: 央视}
+  - {id: satellite, name: 卫视}
+  - {id: local, name: 地方台}
