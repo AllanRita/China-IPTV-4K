@@ -1,0 +1,12 @@
+# Only add a channel after its source and usage rights have been reviewed.
+# 4K requires independently confirmed 3840x2160 video from ffprobe.
+channels: []
+# Example (do not copy without evidence):
+# - id: cctv4k
+#   name: CCTV-4K
+#   category: cctv
+#   source_url: https://official.example/authorized/live.m3u8
+#   authorization: verified
+#   authorization_evidence: https://official.example/terms-or-live-page
+#   resolution: 3840x2160
+#   tested_regions: [North America, Europe, East Asia, Southeast Asia]
