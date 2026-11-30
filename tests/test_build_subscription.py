@@ -18,6 +18,10 @@ class SafetyTests(unittest.TestCase):
         self.assertEqual(safe_url("https://example.com/live.m3u8?token=abc")[1],
                          "credential_or_signed_url")
 
+    def test_expiring_signed_stream_query_is_rejected(self):
+        self.assertEqual(safe_url("https://stream.example/live.m3u8?_upt=123456")[1],
+                         "credential_or_signed_url")
+
     def test_private_ip_is_rejected(self):
         self.assertEqual(safe_url("https://192.168.1.10/live.m3u8")[1],
                          "non_global_or_mixed_dns")
