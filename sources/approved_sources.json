@@ -13,7 +13,8 @@
         "CGTN",
         "Chinese local stations"
       ],
-      "exclude_community_tier": true
+      "exclude_community_tier": true,
+      "country_scope": "CN"
     }
   ]
 }
