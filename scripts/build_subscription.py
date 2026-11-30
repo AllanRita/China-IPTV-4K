@@ -26,7 +26,7 @@ def safe_url(url, https=True):
         p=urlparse(url)
         if p.scheme not in (["https"] if https else ["http","https"]): return False,"scheme_not_allowed"
         if not p.hostname or p.username or p.password: return False,"invalid_host_or_userinfo"
-        if RISK.search(url) or any(k.lower() in {"token","auth","password","passwd","cookie","apikey","api_key","signature","sig","session"} for k,_ in parse_qsl(p.query,keep_blank_values=True)):
+        if RISK.search(url) or any(k.lower() in {"token","auth","password","passwd","cookie","apikey","api_key","signature","sig","session","_upt","expires","expiry","hdnts","hdnea","wssecret","txsecret","access_token","refresh_token"} for k,_ in parse_qsl(p.query,keep_blank_values=True)):
             return False,"credential_or_signed_url"
         if p.hostname.lower() in {"localhost"} or p.hostname.lower().endswith((".localhost",".local",".internal")):
             return False,"non_public_hostname"
