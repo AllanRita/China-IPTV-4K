@@ -3,27 +3,40 @@ on:
   workflow_dispatch:
   push:
     paths: ["playlists/**", "scripts/**", "config/**", "sources/**", ".github/workflows/**"]
+  workflow_run:
+    workflows: ["Update consolidated China IPTV subscription"]
+    types: [completed]
+    branches: [main]
   schedule:
     - cron: "17 4 * * *"
 permissions:
   contents: read
+concurrency:
+  group: china-iptv-validation-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   syntax:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Validate playlist syntax and credential hygiene
         run: python scripts/validate_m3u.py
   media-probe:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - name: Install ffprobe
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg
       - name: Probe current consolidated subscription (empty is not a release)
-        run: python scripts/check_streams.py playlists/china.m3u
+        run: python scripts/check_streams.py --require-entry playlists/china.m3u
