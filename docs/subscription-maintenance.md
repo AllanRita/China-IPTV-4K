@@ -8,7 +8,7 @@ Once approved streams are populated, the Apple TV app uses this single URL:
 Only entries in `sources/approved_sources.json` with `approved: true`, a valid HTTPS playlist URL and a public rights-evidence URL are eligible. Public GitHub visibility alone is not evidence of permission to republish a broadcast stream. Unreviewed candidate feeds are never automatically copied.
 
 ## Automatic safety removal
-Entries with non-HTTPS URLs (when required), embedded userinfo, credential/signature/session parameters, non-global IPs or unusual ports are immediately excluded from the public playlist. This is heuristic risk screening, not a malware scanner or legal determination.
+Entries with non-HTTPS URLs (when required), embedded userinfo, credential/signature/session parameters, non-global IPs, DNS names resolving to private/mixed addresses, unsafe redirects or unusual ports are immediately excluded from the public playlist. Redirect targets are revalidated. This is heuristic risk screening, not a malware scanner or legal determination.
 
 ## Dead-stream removal
 Each stream is probed using ffprobe. One failed probe marks it suspect; after three consecutive failed checks it is removed from the published playlist and marked quarantined in `reports/source-health.json`. A recovered stream resets its failure count. State history is retained for audit.
