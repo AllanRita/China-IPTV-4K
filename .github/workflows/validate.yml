@@ -8,18 +8,26 @@ on:
 permissions:
   contents: read
 jobs:
-  validate:
+  syntax:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Validate playlist syntax and credential hygiene
+        run: python scripts/validate_m3u.py
+  media-probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
       - name: Install ffprobe
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg
-      - name: Validate M3U syntax and prevent credential leaks
-        run: python scripts/validate_m3u.py
-      - name: Probe curated stream entries
-        run: python scripts/check_streams.py
+      - name: Probe published playlists
+        run: |
+          python scripts/check_streams.py playlists/cctv.m3u playlists/satellite.m3u playlists/local.m3u
+      - name: Verify 4K-labelled streams
+        run: |
+          python scripts/check_streams.py playlists/4k.m3u
