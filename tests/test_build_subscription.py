@@ -89,5 +89,13 @@ class SafetyTests(unittest.TestCase):
         self.assertIn("group-title", rows[0][1])
         self.assertEqual(rows[0][2], "https://example.com/cctv1.m3u8")
 
-if __name__ == "__main__":
+
+    def test_config_minimum_resolution_matches_user_policy(self):
+        from pathlib import Path
+        import json
+        config = json.loads((Path(__file__).resolve().parents[1] / "config" / "maintenance.json").read_text())
+        self.assertEqual(config["minimum_video_width"], 854)
+        self.assertEqual(config["minimum_video_height"], 480)
+        self.assertEqual(config["minimum_resolution_label"], "480p")
+\nif __name__ == "__main__":
     unittest.main()
