@@ -100,21 +100,6 @@
       "extinf": "#EXTINF:-1 tvg-id=\"guangzhoutv.cn@sd\" tvg-name=\"Guangzhou TV\" tvg-country=\"CN\" tvg-language=\"Chinese\" group-title=\"Local\"",
       "is4k": false
     },
-    "af9802802e8ef8cde3fbe56d9727e3f6e8d004e5b269a10b893b1e8609bc3ed9": {
-      "name": "Harbin Comprehensive News Channel",
-      "url": "https://stream.hrbtv.net/xwzh/playlist.m3u8?_upt=ef41dd531755913594",
-      "source": "nexonic-cn-official-curated",
-      "consecutive_failures": 0,
-      "last_checked": 1796005157,
-      "last_resolution": [
-        640,
-        480
-      ],
-      "upstream_failures": 0,
-      "status": "active",
-      "extinf": "#EXTINF:-1 tvg-id=\"harbincomprehensivenewschannel.cn@sd\" tvg-name=\"Harbin Comprehensive News Channel\" tvg-country=\"CN\" tvg-language=\"Chinese\" group-title=\"Local\"",
-      "is4k": false
-    },
     "462c0f9b50b5a79bae9c7274e5fdd3b9d85bb676ba0c4062675848445d272921": {
       "name": "Harbin Movie Channel",
       "url": "https://stream.hrbtv.net/yspd/playlist.m3u8",
