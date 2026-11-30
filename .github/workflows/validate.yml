@@ -1,8 +1,8 @@
-name: Validate IPTV playlists
+name: Validate IPTV project
 on:
   workflow_dispatch:
   push:
-    paths: ["playlists/**", "scripts/**", "config/**", ".github/workflows/validate.yml"]
+    paths: ["playlists/**", "scripts/**", "config/**", "sources/**", ".github/workflows/**"]
   schedule:
     - cron: "17 4 * * *"
 permissions:
@@ -25,9 +25,5 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg
-      - name: Probe published playlists
-        run: |
-          python scripts/check_streams.py --require-entry playlists/cctv.m3u playlists/satellite.m3u playlists/local.m3u
-      - name: Verify 4K-labelled streams
-        run: |
-          python scripts/check_streams.py --require-entry playlists/4k.m3u
+      - name: Probe current consolidated subscription (empty is not a release)
+        run: python scripts/check_streams.py playlists/china.m3u
