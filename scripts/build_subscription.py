@@ -1,0 +1,123 @@
+#!/usr/bin/env python3
+"""Build one safe, consolidated M3U from explicitly approved upstream playlists.
+
+Only sources marked approved=true with a public rights_evidence URL are fetched.
+Risky URLs are excluded immediately. Unavailable streams are removed from the
+published playlist after N consecutive failed probes; history is retained in
+reports/source-health.json. This is a conservative technical filter, not a
+legal determination or a guarantee of worldwide playback.
+"""
+from pathlib import Path
+from urllib.request import Request, urlopen
+from urllib.parse import urlparse, parse_qsl
+from urllib.error import URLError, HTTPError
+import ipaddress, json, re, shutil, subprocess, sys, time
+
+ROOT=Path(".")
+MANIFEST=ROOT/"sources/approved_sources.json"
+CONFIG=ROOT/"config/maintenance.json"
+OUTPUT=ROOT/"playlists/china.m3u"
+STATE=ROOT/"reports/source-health.json"
+RISK=re.compile(r"(token|auth|password|passwd|cookie|apikey|api_key|signature|sig|session)=",re.I)
+CHINA=re.compile(r"(CCTV|央视|中央电视台|卫视|北京卫视|东方卫视|湖南卫视|浙江卫视|江苏卫视|广东卫视|地方台|[\u4e00-\u9fff]{2,}(?:新闻综合|公共|都市|经济|生活|影视|少儿|综合)频道)",re.I)
+FOURK=re.compile(r"(4k|uhd|超高清)",re.I)
+
+def safe_url(url, https=True):
+    try:
+        p=urlparse(url)
+        if p.scheme not in (["https"] if https else ["http","https"]): return False,"scheme_not_allowed"
+        if not p.hostname or p.username or p.password: return False,"invalid_host_or_userinfo"
+        if RISK.search(url): return False,"credential_or_signed_url"
+        try:
+            ip=ipaddress.ip_address(p.hostname)
+            if not ip.is_global: return False,"non_global_ip"
+        except ValueError: pass
+        if p.port and p.port not in (80,443,8080,8443): return False,"unusual_port"
+        return True,"ok"
+    except Exception: return False,"malformed_url"
+
+def parse_m3u(text):
+    name=None; attrs=""
+    for raw in text.lstrip("\ufeff").splitlines():
+        line=raw.strip()
+        if line.startswith("#EXTINF:"):
+            attrs,name=line.split(",",1) if "," in line else (line,"Unknown")
+        elif line and not line.startswith("#") and line.startswith(("http://","https://")):
+            yield (name or "Unknown").strip(),attrs,line
+            name=None; attrs=""
+
+def fetch(url):
+    req=Request(url,headers={"User-Agent":"China-IPTV-4K-maintenance/1.0","Accept":"application/vnd.apple.mpegurl,application/x-mpegURL,text/plain,*/*"})
+    with urlopen(req,timeout=25) as response:
+        if response.status!=200: raise RuntimeError("upstream_http_"+str(response.status))
+        data=response.read(8*1024*1024+1)
+        if len(data)>8*1024*1024: raise RuntimeError("upstream_playlist_too_large")
+        return data.decode("utf-8-sig","replace")
+
+def probe(url,timeout):
+    if not shutil.which("ffprobe"): return False,None
+    try:
+        p=subprocess.run(["ffprobe","-v","error","-rw_timeout",str(timeout*1000000),
+          "-show_entries","stream=codec_type,width,height","-of","json",url],
+          capture_output=True,text=True,timeout=timeout+5)
+        if p.returncode: return False,None
+        data=json.loads(p.stdout)
+        v=next((s for s in data.get("streams",[]) if s.get("codec_type")=="video"),None)
+        if not v: return False,None
+        return True,(v.get("width",0),v.get("height",0))
+    except Exception: return False,None
+
+def main():
+    cfg=json.loads(CONFIG.read_text())
+    manifest=json.loads(MANIFEST.read_text())
+    state=json.loads(STATE.read_text()) if STATE.exists() else {"streams":{},"updated_at":None}
+    old=state.get("streams",{}); current={}; entries={}
+    min_fail=cfg.get("dead_failures_before_removal",3)
+    timeout=cfg.get("probe_timeout_seconds",20)
+    for source in manifest.get("sources",[]):
+        if source.get("approved") is not True: continue
+        evidence=source.get("rights_evidence","")
+        ok,_=safe_url(evidence,https=True)
+        if not ok: print("SKIP source without safe rights evidence:",source.get("id")); continue
+        feed=source.get("playlist_url","")
+        ok,reason=safe_url(feed,https=True)
+        if not ok: print("REJECT upstream",source.get("id"),reason); continue
+        try: text=fetch(feed)
+        except Exception as e: print("UPSTREAM ERROR",source.get("id"),str(e)[:160]); continue
+        for name,attrs,url in parse_m3u(text):
+            if not CHINA.search(name+" "+attrs): continue
+            ok,reason=safe_url(url,https=cfg.get("require_https",True))
+            if not ok:
+                print("RISK REMOVED",name,reason); continue
+            key=__import__("hashlib").sha256((name+"|"+url).encode()).hexdigest()
+            prev=old.get(key,{})
+            healthy,res=probe(url,timeout)
+            failures=0 if healthy else int(prev.get("consecutive_failures",0))+1
+            current[key]={"name":name,"url":url,"source":source.get("id"),"consecutive_failures":failures,
+                          "last_checked":int(time.time()),"last_resolution":list(res) if res else None,
+                          "status":"active" if healthy else ("quarantined" if failures>=min_fail else "suspect")}
+            if healthy:
+                is4k=bool(res and res[0]>=cfg["four_k_min_width"] and res[1]>=cfg["four_k_min_height"])
+                attrs=re.sub(r'group-title="[^"]*"','',attrs)
+                group="CCTV" if re.search(r"(CCTV|央视|中央电视台)",name,re.I) else ("4K" if is4k else "China TV")
+                attrs=attrs.rstrip()+f' group-title="{group}"'
+                entries[key]=(name,attrs,url,is4k)
+            elif failures<min_fail and prev.get("status")=="active":
+                # Keep last known active item during the failure grace period.
+                current[key]["status"]="grace"
+                entries[key]=(prev.get("name",name),prev.get("extinf",attrs),url,bool(prev.get("is4k")))
+            else: print("DEAD SOURCE QUARANTINED",name,"failures",failures)
+            current[key]["extinf"]=attrs
+            current[key]["is4k"]=bool(res and res[0]>=cfg["four_k_min_width"] and res[1]>=cfg["four_k_min_height"])
+    # Deduplicate exact URLs, retain one channel label per distinct URL.
+    seen=set(); lines=["#EXTM3U"]
+    for key,(name,attrs,url,is4k) in sorted(entries.items(),key=lambda x:x[1][0].casefold()):
+        if url in seen: continue
+        seen.add(url); lines.extend([attrs or f"#EXTINF:-1,{name}",url])
+    OUTPUT.parent.mkdir(parents=True,exist_ok=True)
+    OUTPUT.write_text("\n".join(lines)+"\n",encoding="utf-8")
+    STATE.parent.mkdir(parents=True,exist_ok=True)
+    STATE.write_text(json.dumps({"updated_at":int(time.time()),"streams":current},ensure_ascii=False,indent=2)+"\n")
+    print("Published",len(seen),"streams to",OUTPUT)
+    if not seen: print("No approved, currently playable streams. Playlist remains empty; no unreviewed sources were imported.")
+if __name__=="__main__": main()
