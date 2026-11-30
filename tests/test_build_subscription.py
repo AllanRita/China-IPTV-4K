@@ -1,6 +1,6 @@
 import unittest
 from unittest.mock import patch
-from scripts.build_subscription import safe_url, parse_m3u
+from scripts.build_subscription import safe_url, parse_m3u, canonical_channel_id, merge_extinf
 
 class SafetyTests(unittest.TestCase):
     def test_https_public_host_is_accepted(self):
@@ -35,6 +35,23 @@ class SafetyTests(unittest.TestCase):
             (None,None,None,None,("192.168.1.5",0)),
         ]
         self.assertFalse(safe_url("https://mixed.example/live.m3u8")[0])
+
+    def test_same_tvg_id_merges_across_authors(self):
+        a = '#EXTINF:-1 tvg-id="CCTV1.cn@SD",CCTV-1'
+        b = '#EXTINF:-1 tvg-id="CCTV1.cn@SD" x-tier="community",CCTV-1'
+        self.assertEqual(canonical_channel_id("CCTV-1", a),
+                         canonical_channel_id("CCTV-1", b))
+
+    def test_fallback_channel_identity_ignores_punctuation(self):
+        self.assertEqual(canonical_channel_id("CCTV-1", ""),
+                         canonical_channel_id("CCTV 1", ""))
+
+    def test_output_extinf_removes_untrusted_tier_metadata(self):
+        line = merge_extinf('#EXTINF:-1 x-tier="community" x-status="verified",CCTV-1',
+                            "cctv1.cn", "CCTV")
+        self.assertNotIn('x-tier=', line)
+        self.assertIn('tvg-id="cctv1.cn"', line)
+        self.assertIn('group-title="CCTV"', line)
 
     def test_m3u_parser_pairs_extinf_and_url(self):
         data = "#EXTM3U\n#EXTINF:-1 group-title=\"CCTV\",CCTV-1\nhttps://example.com/cctv1.m3u8\n"
