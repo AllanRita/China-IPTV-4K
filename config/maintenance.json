@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "dead_failures_before_removal": 3,
+  "probe_timeout_seconds": 20,
+  "require_https": true,
+  "reject_credentials": true,
+  "require_authorization_evidence": true,
+  "include_categories": [
+    "cctv",
+    "satellite",
+    "local"
+  ],
+  "four_k_min_width": 3840,
+  "four_k_min_height": 2160,
+  "playlist": "playlists/china.m3u",
+  "state_file": "reports/source-health.json"
+}
