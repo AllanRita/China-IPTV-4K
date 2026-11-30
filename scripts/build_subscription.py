@@ -90,6 +90,9 @@ def fetch(url):
         if len(data)>8*1024*1024: raise RuntimeError("upstream_playlist_too_large")
         return data.decode("utf-8-sig","replace")
 
+def resolution_qualifies(res,min_width=1920,min_height=1080):
+    return bool(res and len(res)>=2 and int(res[0])>=min_width and int(res[1])>=min_height)
+
 def probe(url,timeout,min_width=1920,min_height=1080):
     if not shutil.which("ffprobe"): return False,None
     try:
@@ -135,7 +138,10 @@ def main():
                 item["last_checked"]=int(time.time())
                 item["status"]="upstream_grace" if failures<min_fail else "upstream_quarantined"
                 current[key]=item
-                if failures<min_fail and prev.get("url") and prev.get("extinf"):
+                if (failures<min_fail and prev.get("url") and prev.get("extinf")
+                    and resolution_qualifies(prev.get("last_resolution"),
+                                             cfg.get("minimum_video_width",1920),
+                                             cfg.get("minimum_video_height",1080))):
                     entries[key]=(prev.get("name","Unknown"),prev["extinf"],prev["url"],bool(prev.get("is4k")))
             continue
         for name,attrs,url in parse_m3u(text):
@@ -173,11 +179,17 @@ def main():
                 attrs=merge_extinf(attrs,channel_id,group)
                 entries[key]=(name,attrs,url,is4k)
                 channel_urls.setdefault(channel_id,[]).append((key,url,source_author))
-            elif failures<min_fail and prev.get("extinf") and prev.get("status")!="quarantined":
-                # Keep last known item until the configured consecutive-failure threshold.
+            elif (failures<min_fail and prev.get("extinf") and prev.get("status")!="quarantined"
+                  and resolution_qualifies(prev.get("last_resolution"),
+                                           cfg.get("minimum_video_width",1920),
+                                           cfg.get("minimum_video_height",1080))):
+                # Grace retention never overrides the published minimum-quality policy.
                 current[key]["status"]="grace"
                 entries[key]=(prev.get("name",name),prev.get("extinf",attrs),url,bool(prev.get("is4k")))
                 channel_urls.setdefault(channel_id,[]).append((key,url,source_author))
+            elif not healthy and prev.get("last_resolution"):
+                current[key]["status"]="below_minimum_or_unverified"
+                print("NOT PUBLISHED: previous resolution below minimum or unknown",name)
             else: print("DEAD SOURCE QUARANTINED",name,"failures",failures)
             current[key]["extinf"]=entries[key][1] if key in entries else attrs
             current[key]["is4k"]=entries[key][3] if key in entries else bool(res and res[0]>=cfg["four_k_min_width"] and res[1]>=cfg["four_k_min_height"])
