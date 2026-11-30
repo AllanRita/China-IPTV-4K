@@ -3,7 +3,3 @@
 https://english-livebkali.cgtn.com/live/encgtn.m3u8
 #EXTINF:-1 tvg-id="cgtndocumentary.cn@sd" tvg-name="CGTN Documentary" tvg-country="CN" tvg-language="English" group-title="CCTV"
 https://english-livebkali.cgtn.com/live/doccgtn.m3u8
-#EXTINF:-1 tvg-id="dongguancomprehensivenewschannel.cn@sd" tvg-name="Dongguan Comprehensive News Channel" tvg-country="CN" tvg-language="Chinese" group-title="Local"
-https://stream.sun0769.com/dgrtv1/mp4tv1_800/index.m3u8
-#EXTINF:-1 tvg-id="guangzhoutv.cn@sd" tvg-name="Guangzhou TV" tvg-country="CN" tvg-language="Chinese" group-title="Local"
-https://tencentplaybusiness.gztv.com/live/zonghes.m3u8
