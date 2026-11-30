@@ -1,4 +1,80 @@
 {
-  "updated_at": 1796004124,
-  "streams": {}
+  "updated_at": 1796004436,
+  "streams": {
+    "e292a77b6fb31ba55da148740304266e0b00d2fc3330ae1c2ba138845fd41858": {
+      "name": "CCTV+ 1",
+      "url": "https://cd-live-stream.news.cctvplus.com/live/smil:CHANNEL1.smil/playlist.m3u8",
+      "source": "nexonic-cn-official-curated",
+      "consecutive_failures": 0,
+      "last_checked": 1796004390,
+      "last_resolution": [
+        426,
+        240
+      ],
+      "upstream_failures": 0,
+      "status": "active",
+      "extinf": "#EXTINF:-1 tvg-id=\"CCTVPlus1.cn@SD\" tvg-name=\"CCTV+ 1\" tvg-country=\"CN\" tvg-language=\"Chinese\" group-title=\"CCTV\"",
+      "is4k": false
+    },
+    "5d6c614e704333cc7505482478064cbe894727a960e60d9d8360f3e90d530add": {
+      "name": "CCTV+ 2",
+      "url": "https://cd-live-stream.news.cctvplus.com/live/smil:CHANNEL2.smil/playlist.m3u8",
+      "source": "nexonic-cn-official-curated",
+      "consecutive_failures": 0,
+      "last_checked": 1796004394,
+      "last_resolution": [
+        426,
+        240
+      ],
+      "upstream_failures": 0,
+      "status": "active",
+      "extinf": "#EXTINF:-1 tvg-id=\"CCTVPlus2.cn@SD\" tvg-name=\"CCTV+ 2\" tvg-country=\"CN\" tvg-language=\"Chinese\" group-title=\"CCTV\"",
+      "is4k": false
+    },
+    "5abb637071d9c9b242a719614577177aadd87ebb296c5faa9ca17ab565fa5217": {
+      "name": "CCTV-1",
+      "url": "https://liveplay-srs.voc.com.cn/hls/tv/134_180adf.m3u8",
+      "source": "nexonic-cn-official-curated",
+      "consecutive_failures": 0,
+      "last_checked": 1796004413,
+      "last_resolution": [
+        1920,
+        1080
+      ],
+      "upstream_failures": 0,
+      "status": "active",
+      "extinf": "#EXTINF:-1 tvg-id=\"CCTV1.cn@SD\" tvg-name=\"CCTV-1\" tvg-country=\"CN\" tvg-language=\"Chinese\" tvg-logo=\"https://i.imgur.com/TpA3cUl.png\"  x-tier=\"community\" x-status=\"verified\" x-quality=\"sd\" group-title=\"CCTV\"",
+      "is4k": false
+    },
+    "47d644b8af8ddbb5f72b7265e0e2af8bcaded6e92fc56adf0cc3b540915122f0": {
+      "name": "CCTV-4 America",
+      "url": "https://h5cul1yar48um3t.wcetv.com/hls/cctv4.m3u8",
+      "source": "nexonic-cn-official-curated",
+      "consecutive_failures": 0,
+      "last_checked": 1796004415,
+      "last_resolution": [
+        1920,
+        1080
+      ],
+      "upstream_failures": 0,
+      "status": "active",
+      "extinf": "#EXTINF:-1 tvg-id=\"CCTV4America.cn@SD\" tvg-name=\"CCTV-4 America\" tvg-country=\"CN\" tvg-language=\"Chinese;English\" tvg-logo=\"https://i.imgur.com/gBbLyqh.png\"  x-tier=\"community\" x-status=\"verified\" x-quality=\"sd\" group-title=\"CCTV\"",
+      "is4k": false
+    },
+    "81f81542bf1e23e66de9276d8f01e56f8a6918945f21653d5e1e07887ff8d40d": {
+      "name": "CCTV-9",
+      "url": "https://xykt-fix.github.io/Y77.m3u8",
+      "source": "nexonic-cn-official-curated",
+      "consecutive_failures": 0,
+      "last_checked": 1796004436,
+      "last_resolution": [
+        720,
+        576
+      ],
+      "upstream_failures": 0,
+      "status": "active",
+      "extinf": "#EXTINF:-1 tvg-id=\"CCTV9.cn@SD\" tvg-name=\"CCTV-9\" tvg-country=\"CN\" tvg-language=\"Chinese\" tvg-logo=\"https://i.imgur.com/3tivvMm.png\"  x-tier=\"community\" x-status=\"verified\" x-quality=\"1080p\" group-title=\"CCTV\"",
+      "is4k": false
+    }
+  }
 }
