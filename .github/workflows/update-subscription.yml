@@ -22,6 +22,8 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg
+      - name: Run source safety and parser unit tests
+        run: python -m unittest discover -s tests -v
       - name: Build consolidated playlist and health state
         run: python scripts/build_subscription.py
       - name: Validate output syntax
