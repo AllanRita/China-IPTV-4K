@@ -20,7 +20,7 @@ class SafetyTests(unittest.TestCase):
 
     def test_private_ip_is_rejected(self):
         self.assertEqual(safe_url("https://192.168.1.10/live.m3u8")[1],
-                         "non_global_ip")
+                         "non_global_or_mixed_dns")
 
     @patch("scripts.build_subscription.socket.getaddrinfo")
     def test_private_dns_resolution_is_rejected(self, resolver):
