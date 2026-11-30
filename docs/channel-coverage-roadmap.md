@@ -43,6 +43,20 @@ Never describe the channel universe as "fully covered" unless the denominator is
 
 ## Research baseline
 
+### Additional directories reviewed (2026-11-30)
+
+These are discovery indexes only. Their advertised counts are not equivalent to unique Chinese linear TV channels, authorized streams, or streams that pass the project's 1080p gate.
+
+- [M3UPlayerPro China](https://m3uplayerpro.com/free-streams/country/china): 12 entries observed. It links many entries to broadcaster websites (Baicheng, CCTV+, CGTN, Dongguan, Guangzhou, Harbin, Jiangsu, Jingmen); generated M3U was not imported. Several entries overlap the existing upstream; current project health checks show only CGTN and CGTN Documentary active.
+- [Broadcast Atlas China](https://broadcastatlas.com/official/cn): 10 entries observed, including radio stations. Its own page says its directory listing does not mean the broadcaster licensed the directory; use only to locate official portals.
+- [C77TV China](https://www.c77tv.com/china/): 164 catalogue entries observed. The catalogue includes geo-blocked, non-24/7 and sub-1080p entries. Labels such as 2160p are not accepted as resolution proof; exact streams require independent rights review and ffprobe.
+- [WorldRadioTV China](https://www.worldradiotv.com/en/tv/country/cn/): search index reports 747 directory entries, but the directory is not a verified M3U source inventory and says playback is available only where independently authorized.
+- [IPTV-CN/IPTV](https://github.com/IPTV-CN/IPTV): README reports 57 China channels across CCTV/satellite/local categories and says the project is for personal use. It is useful for channel-name gap reconciliation only; no underlying broadcaster redistribution permission is established.
+- [iptv-org/iptv](https://github.com/iptv-org/iptv) and [iptv-org/database](https://github.com/iptv-org/database): useful structured channel metadata and discovery lists. Open-source metadata/playlists do not transfer rights in the underlying broadcasts.
+
+None of these five newly registered directory/catalogue references is approved for production ingestion. Candidate references are stored in `sources/discovery-candidates.json`; the production allowlist remains unchanged.
+
+
 - CCTV's official programme portal describes live viewing for 19 CCTV channels. This is a discovery baseline, not proof that all 19 have reusable M3U endpoints or global third-party playback rights.
 - A 2026 industry bulletin described 1,850 local television channels participating in a national broadcast event. This illustrates the scale of local-channel coverage, but it is not a verified inventory of public, continuously available IPTV streams and must not be used as a production denominator.
 - Official web portals and platform-native streams may be offered as viewing alternatives, but are not automatically valid M3U sources.
