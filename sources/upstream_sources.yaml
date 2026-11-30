@@ -1,19 +1,31 @@
-# Research register only. These are NOT automatically imported or republished.
-# Public availability is not proof of retransmission rights or global playback.
+# Candidate upstreams only. No automatic republishing until rights and content are reviewed.
 sources:
+  - id: zyq1120-verified-china-playlist
+    url: https://github.com/zyq1120/iptv-playlist
+    candidate_m3u: https://raw.githubusercontent.com/zyq1120/iptv-playlist/main/iptv-ffprobe-only.m3u
+    status: technical_candidate_rights_review_required
+    note: README describes ffprobe-tested streams, but mixed-country playlist; filter China channels and verify channel-level rights before import.
+  - id: zyq1120-4k
+    url: https://github.com/zyq1120/iptv-4k
+    candidate_m3u: https://raw.githubusercontent.com/zyq1120/iptv-4k/main/4k.m3u
+    status: technical_candidate_rights_review_required
+    note: Upstream claims 3840x2160 ffprobe verification; channel identity, authorization, current availability and global reachability still require independent checks.
   - id: cs3306-iptv-sources
     url: https://github.com/cs3306/IPTV-Sources
-    status: review_required
-    note: Community aggregator; verify upstream licensing and channel-level rights before use.
+    candidate_m3u: https://raw.githubusercontent.com/cs3306/IPTV-Sources/main/data/output/iptv_collection.m3u
+    status: technical_candidate_rights_review_required
+    note: Community aggregator with backup streams and static-frame filtering; do not assume all entries are licensed or 4K.
   - id: hujingguang-chinaiptv
     url: https://github.com/hujingguang/ChinaIPTV
-    status: review_required
-    note: Community list; contains mixed regions and time-limited signed URLs.
+    candidate_m3u: https://raw.githubusercontent.com/hujingguang/ChinaIPTV/main/cnTV_AutoUpdate.m3u
+    status: technical_candidate_rights_review_required
+    note: Frequently updated community list; signed URLs may expire and playback may be region-dependent.
   - id: peterhchina-iptv
     url: https://github.com/peterHchina/iptv
-    status: review_required
-    note: Separate IPv4/IPv6 lists; reachability depends on viewer network.
+    candidate_m3u: https://peterhchina.github.io/iptv/CNTV-V4.m3u
+    status: technical_candidate_rights_review_required
+    note: IPv4 list may require network-specific routing; test from viewer regions.
   - id: iptv-org-china
     url: https://iptv-org.github.io/iptv/countries/cn.m3u
-    status: review_required
-    note: Open channel directory; verify each stream source and channel rights independently.
+    status: technical_candidate_rights_review_required
+    note: Public channel directory; review individual channel provenance, terms and stream reachability.
