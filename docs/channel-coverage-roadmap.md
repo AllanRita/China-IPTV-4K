@@ -23,7 +23,7 @@ For each tier, maintain a channel inventory even when no eligible stream is curr
 - Publish only when the broadcaster/operator provides a stable endpoint intended for third-party playback, or written permission explicitly covers public redistribution of the URL.
 - Do not scrape signed/private URLs, use account credentials or cookies, bypass DRM, paywalls or regional restrictions, or republish operator-only IPTV multicast/unicast feeds.
 - Confirm the channel identity, geographic scope and linear-live status.
-- Require successful ffprobe decode and record native resolution. Prefer native 3840x2160; if unavailable, retain native 1920x1080. Never upscale or infer resolution from a label.
+- Require successful ffprobe decode and record native resolution. Prefer native 3840x2160; otherwise retain native 1440p, 1080p, 720p or 480p. The minimum is native 854x480. Never upscale or infer resolution from a label.
 - Test the exact endpoint from independent North America, Europe, East Asia and Southeast Asia runners before marking it globally reachable. A GitHub-hosted runner alone is not a global test.
 - Maintain independent backups where each backup separately passes the same rights and technical checks.
 - Quarantine repeated failures and preserve a recovery window; do not delete on one transient failure.
@@ -37,7 +37,7 @@ Report these separately:
 - Channels passing live decode and native-resolution checks.
 - Channels passing each regional playback test.
 - Production channels and independent eligible backup count.
-- Coverage gaps and reasons (no public endpoint, rights unclear, geo-restricted, stream unavailable, below 1080p, or technical failure).
+- Coverage gaps and reasons (no public endpoint, rights unclear, geo-restricted, stream unavailable, below 480p, or technical failure).
 
 Never describe the channel universe as "fully covered" unless the denominator is a defined, maintained inventory and every counted channel passes the required publication and playback gates.
 
