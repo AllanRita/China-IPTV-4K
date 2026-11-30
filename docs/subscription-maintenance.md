@@ -22,3 +22,12 @@ GitHub Actions runs every six hours and on approved-source/config/script changes
 - Region restrictions, DRM and paywalls must not be bypassed.
 - Empty output means no approved stream passed checks; do not import it as a working channel list.
 - 4K classification requires actual 3840x2160 stream dimensions; this pipeline does not upscale video.
+
+
+## Multi-author aggregation
+- Each production source is separately identified by its upstream author/project and must be explicitly approved.
+- Candidate repositories are discovery-only until redistribution/provenance terms are reviewed; adding an author does not automatically authorize their stream URLs.
+- Channels are merged using `tvg-id` where available; otherwise a normalized channel-name fallback is used.
+- Identical stream URLs are emitted once. Distinct healthy URLs for the same canonical channel are retained as backup entries with the same `tvg-id`.
+- The health report records the source author/project and per-channel unique candidate URL counts.
+- Do not count the same underlying host/URL republished by multiple authors as independent redundancy.
