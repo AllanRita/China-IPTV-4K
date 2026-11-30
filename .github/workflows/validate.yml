@@ -27,7 +27,7 @@ jobs:
           sudo apt-get install -y ffmpeg
       - name: Probe published playlists
         run: |
-          python scripts/check_streams.py playlists/cctv.m3u playlists/satellite.m3u playlists/local.m3u
+          python scripts/check_streams.py --require-entry playlists/cctv.m3u playlists/satellite.m3u playlists/local.m3u
       - name: Verify 4K-labelled streams
         run: |
-          python scripts/check_streams.py playlists/4k.m3u
+          python scripts/check_streams.py --require-entry playlists/4k.m3u
