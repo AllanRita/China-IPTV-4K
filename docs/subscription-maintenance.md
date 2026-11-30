@@ -10,6 +10,9 @@ Only entries in `sources/approved_sources.json` with `approved: true`, a valid H
 ## Automatic safety removal
 Entries with non-HTTPS URLs (when required), embedded userinfo, credential/signature/session parameters, non-global IPs, DNS names resolving to private/mixed addresses, unsafe redirects or unusual ports are immediately excluded from the public playlist. Redirect targets are revalidated. This is heuristic risk screening, not a malware scanner or legal determination.
 
+## Resolution admission and ordering
+The minimum native resolution is 854x480. Native 4K (3840x2160+) is preferred, followed by 1440p, 1080p, 720p and 480p. ffprobe must report the real video dimensions; no label or upscaling is accepted. Entries are ordered by measured pixel count within the same channel. Unknown or below-480p streams are excluded.
+
 ## Dead-stream removal
 Each stream is probed using ffprobe. One failed probe marks it suspect; after three consecutive failed checks it is removed from the published playlist and marked quarantined in `reports/source-health.json`. A recovered stream resets its failure count. State history is retained for audit.
 
@@ -21,7 +24,7 @@ GitHub Actions runs every six hours and on approved-source/config/script changes
 - A single GitHub-hosted runner checks only its own network region.
 - Region restrictions, DRM and paywalls must not be bypassed.
 - Empty output means no approved stream passed checks; do not import it as a working channel list.
-- 4K classification requires actual 3840x2160 stream dimensions; this pipeline does not upscale video.
+- 4K classification requires actual 3840x2160 stream dimensions; this pipeline does not upscale video. The publication minimum is native 854x480.
 
 
 ## Multi-author aggregation
