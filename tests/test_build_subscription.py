@@ -50,8 +50,6 @@ class SafetyTests(unittest.TestCase):
         self.assertEqual(canonical_channel_id("CCTV-1", ""),
                          canonical_channel_id("CCTV 1", ""))
 
-    @patch("scripts.build_subscription.shutil.which", return_value="/usr/bin/ffprobe")
-    @patch("scripts.build_subscription.subprocess.run")
     def test_resolution_qualification_requires_1080p(self):
         self.assertTrue(resolution_qualifies([1920,1080]))
         self.assertTrue(resolution_qualifies([3840,2160]))
