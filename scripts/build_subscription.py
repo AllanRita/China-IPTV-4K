@@ -102,8 +102,8 @@ def main():
                 group="CCTV" if re.search(r"(CCTV|央视|中央电视台)",name,re.I) else ("4K" if is4k else "China TV")
                 attrs=attrs.rstrip()+f' group-title="{group}"'
                 entries[key]=(name,attrs,url,is4k)
-            elif failures<min_fail and prev.get("status")=="active":
-                # Keep last known active item during the failure grace period.
+            elif failures<min_fail and prev.get("extinf") and prev.get("status")!="quarantined":
+                # Keep last known item until the configured consecutive-failure threshold.
                 current[key]["status"]="grace"
                 entries[key]=(prev.get("name",name),prev.get("extinf",attrs),url,bool(prev.get("is4k")))
             else: print("DEAD SOURCE QUARANTINED",name,"failures",failures)
