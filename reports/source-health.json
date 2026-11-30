@@ -1,18 +1,15 @@
 {
-  "updated_at": 1796005063,
+  "updated_at": 1796005175,
   "streams": {
     "c30f7fb57014dccecaef739c7db4aa83e3252b23b21b26f99b245fe59ba4f3e9": {
       "name": "Baicheng TV",
       "url": "https://stream2.jlntv.cn/baicheng1/sd/live.m3u8",
       "source": "nexonic-cn-official-curated",
-      "consecutive_failures": 0,
-      "last_checked": 1796005020,
-      "last_resolution": [
-        720,
-        576
-      ],
+      "consecutive_failures": 1,
+      "last_checked": 1796005092,
+      "last_resolution": null,
       "upstream_failures": 0,
-      "status": "active",
+      "status": "grace",
       "extinf": "#EXTINF:-1 tvg-id=\"baichengtv.cn@sd\" tvg-name=\"Baicheng TV\" tvg-country=\"CN\" tvg-language=\"Chinese\" group-title=\"Local\"",
       "is4k": false
     },
@@ -20,12 +17,15 @@
       "name": "CCTV+ 1",
       "url": "https://cd-live-stream.news.cctvplus.com/live/smil:CHANNEL1.smil/playlist.m3u8",
       "source": "nexonic-cn-official-curated",
-      "consecutive_failures": 1,
-      "last_checked": 1796005026,
-      "last_resolution": null,
+      "consecutive_failures": 0,
+      "last_checked": 1796005113,
+      "last_resolution": [
+        426,
+        240
+      ],
       "upstream_failures": 0,
-      "status": "grace",
-      "extinf": "#EXTINF:-1 tvg-id=\"cctvplus1.cn@sd\" tvg-id=\"CCTVPlus1.cn@SD\" tvg-name=\"CCTV+ 1\" tvg-country=\"CN\" tvg-language=\"Chinese\" group-title=\"CCTV\"",
+      "status": "active",
+      "extinf": "#EXTINF:-1 tvg-id=\"cctvplus1.cn@sd\" tvg-name=\"CCTV+ 1\" tvg-country=\"CN\" tvg-language=\"Chinese\" group-title=\"CCTV\"",
       "is4k": false
     },
     "52420e5ad88111fc6985fe5bee48e83ce3a7cb20672a99f28a10a0eb3f880e4e": {
@@ -33,7 +33,7 @@
       "url": "https://cd-live-stream.news.cctvplus.com/live/smil:CHANNEL2.smil/playlist.m3u8",
       "source": "nexonic-cn-official-curated",
       "consecutive_failures": 0,
-      "last_checked": 1796005031,
+      "last_checked": 1796005118,
       "last_resolution": [
         426,
         240
@@ -48,7 +48,7 @@
       "url": "https://english-livebkali.cgtn.com/live/encgtn.m3u8",
       "source": "nexonic-cn-official-curated",
       "consecutive_failures": 0,
-      "last_checked": 1796005035,
+      "last_checked": 1796005124,
       "last_resolution": [
         1920,
         1080
@@ -63,7 +63,7 @@
       "url": "https://english-livebkali.cgtn.com/live/doccgtn.m3u8",
       "source": "nexonic-cn-official-curated",
       "consecutive_failures": 0,
-      "last_checked": 1796005041,
+      "last_checked": 1796005130,
       "last_resolution": [
         1920,
         1080
@@ -78,7 +78,7 @@
       "url": "https://stream.sun0769.com/dgrtv1/mp4tv1_800/index.m3u8",
       "source": "nexonic-cn-official-curated",
       "consecutive_failures": 0,
-      "last_checked": 1796005045,
+      "last_checked": 1796005138,
       "last_resolution": [
         1280,
         720
@@ -92,14 +92,11 @@
       "name": "Guangzhou TV",
       "url": "https://tencentplaybusiness.gztv.com/live/zonghes.m3u8",
       "source": "nexonic-cn-official-curated",
-      "consecutive_failures": 0,
-      "last_checked": 1796005049,
-      "last_resolution": [
-        1280,
-        720
-      ],
+      "consecutive_failures": 1,
+      "last_checked": 1796005150,
+      "last_resolution": null,
       "upstream_failures": 0,
-      "status": "active",
+      "status": "grace",
       "extinf": "#EXTINF:-1 tvg-id=\"guangzhoutv.cn@sd\" tvg-name=\"Guangzhou TV\" tvg-country=\"CN\" tvg-language=\"Chinese\" group-title=\"Local\"",
       "is4k": false
     },
@@ -108,7 +105,7 @@
       "url": "https://stream.hrbtv.net/xwzh/playlist.m3u8?_upt=ef41dd531755913594",
       "source": "nexonic-cn-official-curated",
       "consecutive_failures": 0,
-      "last_checked": 1796005054,
+      "last_checked": 1796005157,
       "last_resolution": [
         640,
         480
@@ -123,7 +120,7 @@
       "url": "https://stream.hrbtv.net/yspd/playlist.m3u8",
       "source": "nexonic-cn-official-curated",
       "consecutive_failures": 0,
-      "last_checked": 1796005059,
+      "last_checked": 1796005164,
       "last_resolution": [
         640,
         480
@@ -137,14 +134,11 @@
       "name": "Jiangsu Public & News Channel",
       "url": "https://jiangning-tv-playing-t.cm.jstv.com/jiangning-tv/jnxwzh.m3u8",
       "source": "nexonic-cn-official-curated",
-      "consecutive_failures": 0,
-      "last_checked": 1796005063,
-      "last_resolution": [
-        720,
-        480
-      ],
+      "consecutive_failures": 1,
+      "last_checked": 1796005175,
+      "last_resolution": null,
       "upstream_failures": 0,
-      "status": "active",
+      "status": "grace",
       "extinf": "#EXTINF:-1 tvg-id=\"jiangsupublicnewschannel.cn@sd\" tvg-name=\"Jiangsu Public & News Channel\" tvg-country=\"CN\" tvg-language=\"Chinese\" group-title=\"Local\"",
       "is4k": false
     }

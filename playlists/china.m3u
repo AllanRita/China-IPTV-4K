@@ -1,7 +1,7 @@
 #EXTM3U
 #EXTINF:-1 tvg-id="baichengtv.cn@sd" tvg-name="Baicheng TV" tvg-country="CN" tvg-language="Chinese" group-title="Local"
 https://stream2.jlntv.cn/baicheng1/sd/live.m3u8
-#EXTINF:-1 tvg-id="cctvplus1.cn@sd" tvg-id="CCTVPlus1.cn@SD" tvg-name="CCTV+ 1" tvg-country="CN" tvg-language="Chinese" group-title="CCTV"
+#EXTINF:-1 tvg-id="cctvplus1.cn@sd" tvg-name="CCTV+ 1" tvg-country="CN" tvg-language="Chinese" group-title="CCTV"
 https://cd-live-stream.news.cctvplus.com/live/smil:CHANNEL1.smil/playlist.m3u8
 #EXTINF:-1 tvg-id="cctvplus2.cn@sd" tvg-name="CCTV+ 2" tvg-country="CN" tvg-language="Chinese" group-title="CCTV"
 https://cd-live-stream.news.cctvplus.com/live/smil:CHANNEL2.smil/playlist.m3u8
