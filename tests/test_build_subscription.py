@@ -1,6 +1,6 @@
 import unittest
 from unittest.mock import patch
-from scripts.build_subscription import safe_url, parse_m3u, canonical_channel_id, merge_extinf
+from scripts.build_subscription import safe_url, parse_m3u, canonical_channel_id, merge_extinf, probe
 
 class SafetyTests(unittest.TestCase):
     def test_https_public_host_is_accepted(self):
@@ -46,11 +46,26 @@ class SafetyTests(unittest.TestCase):
         self.assertEqual(canonical_channel_id("CCTV-1", ""),
                          canonical_channel_id("CCTV 1", ""))
 
+    @patch("scripts.build_subscription.shutil.which", return_value="/usr/bin/ffprobe")
+    @patch("scripts.build_subscription.subprocess.run")
+    def test_probe_rejects_zero_dimension_video(self, run, which):
+        run.return_value.returncode = 0
+        run.return_value.stdout = '{"streams":[{"codec_type":"video","width":0,"height":0}]}'
+        self.assertEqual(probe("https://example.com/live.m3u8", 5), (False, None))
+
+    @patch("scripts.build_subscription.shutil.which", return_value="/usr/bin/ffprobe")
+    @patch("scripts.build_subscription.subprocess.run")
+    def test_probe_accepts_real_video_dimensions(self, run, which):
+        run.return_value.returncode = 0
+        run.return_value.stdout = '{"streams":[{"codec_type":"video","width":1920,"height":1080}]}'
+        self.assertEqual(probe("https://example.com/live.m3u8", 5), (True, (1920,1080)))
+
     def test_output_extinf_removes_untrusted_tier_metadata(self):
         line = merge_extinf('#EXTINF:-1 x-tier="community" x-status="verified",CCTV-1',
                             "cctv1.cn", "CCTV")
         self.assertNotIn('x-tier=', line)
         self.assertIn('tvg-id="cctv1.cn"', line)
+        self.assertEqual(line.count("tvg-id="), 1)
         self.assertIn('group-title="CCTV"', line)
 
     def test_m3u_parser_pairs_extinf_and_url(self):
