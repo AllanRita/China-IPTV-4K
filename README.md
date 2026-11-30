@@ -17,7 +17,7 @@
 
 ## 目录
 - `playlists/`: 正式发布的 M3U；未通过审核前保持空白
-- `sources/`: 上游候选来源登记
+- `sources/`: 上游候选来源登记（`discovery-candidates.json` 仅供审查，不自动导入；`approved_sources.json` 才是生产白名单）
 - `config/`: 频道元数据和质量门槛
 - `scripts/`: M3U 安全检查和 ffprobe 探测
 - `docs/`: 质量标准、全球测试与版本验收门槛
