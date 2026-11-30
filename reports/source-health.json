@@ -1,12 +1,12 @@
 {
-  "updated_at": 1796005397,
+  "updated_at": 1796005472,
   "streams": {
     "c30f7fb57014dccecaef739c7db4aa83e3252b23b21b26f99b245fe59ba4f3e9": {
       "name": "Baicheng TV",
       "url": "https://stream2.jlntv.cn/baicheng1/sd/live.m3u8",
       "source": "nexonic-cn-official-curated",
       "consecutive_failures": 0,
-      "last_checked": 1796005354,
+      "last_checked": 1796005431,
       "last_resolution": [
         720,
         576
@@ -21,7 +21,7 @@
       "url": "https://cd-live-stream.news.cctvplus.com/live/smil:CHANNEL1.smil/playlist.m3u8",
       "source": "nexonic-cn-official-curated",
       "consecutive_failures": 0,
-      "last_checked": 1796005361,
+      "last_checked": 1796005440,
       "last_resolution": [
         426,
         240
@@ -36,7 +36,7 @@
       "url": "https://cd-live-stream.news.cctvplus.com/live/smil:CHANNEL2.smil/playlist.m3u8",
       "source": "nexonic-cn-official-curated",
       "consecutive_failures": 0,
-      "last_checked": 1796005365,
+      "last_checked": 1796005444,
       "last_resolution": [
         426,
         240
@@ -51,7 +51,7 @@
       "url": "https://english-livebkali.cgtn.com/live/encgtn.m3u8",
       "source": "nexonic-cn-official-curated",
       "consecutive_failures": 0,
-      "last_checked": 1796005371,
+      "last_checked": 1796005449,
       "last_resolution": [
         1920,
         1080
@@ -66,7 +66,7 @@
       "url": "https://english-livebkali.cgtn.com/live/doccgtn.m3u8",
       "source": "nexonic-cn-official-curated",
       "consecutive_failures": 0,
-      "last_checked": 1796005377,
+      "last_checked": 1796005454,
       "last_resolution": [
         1920,
         1080
@@ -81,7 +81,7 @@
       "url": "https://stream.sun0769.com/dgrtv1/mp4tv1_800/index.m3u8",
       "source": "nexonic-cn-official-curated",
       "consecutive_failures": 0,
-      "last_checked": 1796005384,
+      "last_checked": 1796005459,
       "last_resolution": [
         1280,
         720
@@ -96,7 +96,7 @@
       "url": "https://tencentplaybusiness.gztv.com/live/zonghes.m3u8",
       "source": "nexonic-cn-official-curated",
       "consecutive_failures": 0,
-      "last_checked": 1796005388,
+      "last_checked": 1796005464,
       "last_resolution": [
         1280,
         720
@@ -111,7 +111,7 @@
       "url": "https://stream.hrbtv.net/yspd/playlist.m3u8",
       "source": "nexonic-cn-official-curated",
       "consecutive_failures": 0,
-      "last_checked": 1796005393,
+      "last_checked": 1796005468,
       "last_resolution": [
         640,
         480
@@ -126,7 +126,7 @@
       "url": "https://jiangning-tv-playing-t.cm.jstv.com/jiangning-tv/jnxwzh.m3u8",
       "source": "nexonic-cn-official-curated",
       "consecutive_failures": 0,
-      "last_checked": 1796005397,
+      "last_checked": 1796005472,
       "last_resolution": [
         720,
         480
