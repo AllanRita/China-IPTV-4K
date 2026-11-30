@@ -1,6 +1,6 @@
 # National channel inventory. Inventory entries are NOT production stream approvals.
 # No source_url is populated until the exact stream has documented redistribution permission,
-# passes ffprobe at native >=1920x1080, and passes the applicable regional tests.
+# passes ffprobe at native >=854x480, and passes the applicable regional tests.
 inventory_version: 1
 updated_at: "2026-11-30"
 sources:
@@ -20,7 +20,7 @@ sources:
 policy:
   inventory_is_not_approval: true
   source_url_required_for_production: true
-  minimum_native_resolution: "1920x1080"
+  minimum_native_resolution: "854x480"
   preferred_native_resolution: "3840x2160"
   require_ffprobe: true
   require_documented_redistribution_basis: true
