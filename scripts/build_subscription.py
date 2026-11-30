@@ -116,7 +116,15 @@ def main():
                     entries[key]=(prev.get("name","Unknown"),prev["extinf"],prev["url"],bool(prev.get("is4k")))
             continue
         for name,attrs,url in parse_m3u(text):
-            if not CHINA.search(name+" "+attrs): continue
+            # This upstream is already a China-country catalogue. Keep only its
+            # broadcaster-domain curated tier; exclude community/restream entries.
+            if source.get("exclude_community_tier") and re.search(r'x-tier="community"',attrs,re.I):
+                continue
+            if source.get("country_scope") == "CN":
+                if not re.search(r'(CCTV|央视|中央电视台|CGTN|中国|China|TV|电视|频道|新闻|综合|卫视)',name+" "+attrs,re.I):
+                    continue
+            elif not CHINA.search(name+" "+attrs):
+                continue
             ok,reason=safe_url(url,https=cfg.get("require_https",True))
             if not ok:
                 print("RISK REMOVED",name,reason); continue
@@ -131,7 +139,10 @@ def main():
             if healthy:
                 is4k=bool(res and res[0]>=cfg["four_k_min_width"] and res[1]>=cfg["four_k_min_height"])
                 attrs=re.sub(r'group-title="[^"]*"','',attrs)
-                group="CCTV" if re.search(r"(CCTV|央视|中央电视台)",name,re.I) else ("4K" if is4k else "China TV")
+                group=("CCTV" if re.search(r"(CCTV|央视|中央电视台)",name,re.I) else
+                       "Satellite" if re.search(r"(卫视|Satellite)",name,re.I) else
+                       "Local" if source.get("country_scope") == "CN" else
+                       ("4K" if is4k else "China TV"))
                 attrs=attrs.rstrip()+f' group-title="{group}"'
                 entries[key]=(name,attrs,url,is4k)
             elif failures<min_fail and prev.get("extinf") and prev.get("status")!="quarantined":
