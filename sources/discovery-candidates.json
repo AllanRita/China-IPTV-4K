@@ -107,6 +107,97 @@
       "rights_status": "unverified",
       "ingestion_status": "not_approved",
       "notes": "Potential model for evidence-led source admission; China-specific channel eligibility and license/redistribution terms need separate verification."
+    },
+    {
+      "id": "m3uplayerpro-china-directory",
+      "url": "https://m3uplayerpro.com/free-streams/country/china",
+      "source_type": "third_party_directory_and_generated_m3u",
+      "observed_scope": [
+        "CCTV+",
+        "CGTN",
+        "Baicheng TV",
+        "Dongguan",
+        "Guangzhou",
+        "Harbin",
+        "Jiangsu",
+        "Jingmen"
+      ],
+      "observed_count": 12,
+      "last_observed": "2026-11-30",
+      "rights_status": "stream-origin-claims-not-redistribution-license",
+      "ingestion_status": "discovery_only",
+      "notes": "Page identifies 12 free streams and links each entry to a broadcaster official site; several overlap current approved upstream records. Generated M3U could not be fetched by text web reader. Do not import generated URLs until each broadcaster's terms explicitly permit third-party M3U redistribution. Candidate discovery reference only."
+    },
+    {
+      "id": "broadcastatlas-china-directory",
+      "url": "https://broadcastatlas.com/official/cn",
+      "source_type": "third_party_directory_and_generated_m3u",
+      "observed_scope": [
+        "Bread TV",
+        "Hunan TV",
+        "Jingmen Comprehensive News Channel",
+        "CNR-1",
+        "Yunnan radio services",
+        "Yanbian radio services"
+      ],
+      "observed_count": 10,
+      "last_observed": "2026-11-30",
+      "rights_status": "explicitly-no-license-claim-for-underlying-streams",
+      "ingestion_status": "discovery_only",
+      "notes": "Directory says streams are published on broadcaster websites, but explicitly disclaims broadcaster license/affiliation. Includes radio-only entries outside this project's TV scope. Use only to discover official portals; no M3U ingestion."
+    },
+    {
+      "id": "c77tv-china-directory",
+      "url": "https://www.c77tv.com/china/",
+      "source_type": "third_party_channel_catalog",
+      "observed_scope": [
+        "CCTV",
+        "provincial satellite",
+        "municipal and local stations"
+      ],
+      "observed_count": 164,
+      "last_observed": "2026-11-30",
+      "rights_status": "unverified",
+      "ingestion_status": "discovery_only",
+      "notes": "Large catalogue, but page includes geo-blocked and non-24/7 entries, low-resolution channels, duplicate/odd metadata and third-party player embedding. Several 2160p labels (e.g. Hebei, Hunan, Shenzhen, Dragon TV, Anhui, Jilin, Shanxi, Guangdong, Henan, Heilongjiang) are unverified labels only, not ffprobe evidence. Never scrape signed/private player URLs or bypass geo restrictions."
+    },
+    {
+      "id": "worldradiotv-china-directory",
+      "url": "https://www.worldradiotv.com/en/tv/country/cn/",
+      "source_type": "third_party_channel_discovery_catalog",
+      "observed_scope": [
+        "China TV channel catalogue; paginated discovery"
+      ],
+      "observed_count": 747,
+      "last_observed": "2026-11-30",
+      "rights_status": "discovery_catalog_only",
+      "ingestion_status": "discovery_only",
+      "notes": "Search result reports 747 directory entries; page says stations are listed for discovery and playback is available only where independently authorized. Catalogue count is not a verified number of live M3U streams and must not be treated as channel coverage."
+    },
+    {
+      "id": "iptv-cn-personal-collection",
+      "url": "https://github.com/IPTV-CN/IPTV",
+      "source_type": "community_aggregator",
+      "observed_scope": [
+        "CCTV",
+        "satellite",
+        "local"
+      ],
+      "reported_features": [
+        "country playlist",
+        "category playlists",
+        "channel JSON"
+      ],
+      "reported_channel_counts": {
+        "CCTV": 23,
+        "satellite": 24,
+        "local": 8,
+        "China total": 57
+      },
+      "license": "README says personal use; no broadcaster redistribution authorization established",
+      "rights_status": "unverified",
+      "ingestion_status": "not_approved",
+      "notes": "Derivative/community collection based on iptv-org. README states personal use; sample URLs include HTTP and ISP/operator-looking feeds. Do not ingest into production. Useful only for channel-name reconciliation and gap discovery."
     }
   ],
   "reviewed_at": "2026-11-30",
@@ -135,6 +226,31 @@
       "repository": "best-fan/iptv-sources",
       "status": "not_approved",
       "reason": "README displays an MIT badge but repository LICENSE file was not found. It includes paid-channel category; exclude paid channels. No rights evidence for the underlying streams established."
+    },
+    {
+      "repository": "m3uplayerpro.com/free-streams/country/china",
+      "status": "discovery_only",
+      "reason": "Directory identifies 12 free broadcaster-published streams and official site links, but it does not grant redistribution rights for the underlying broadcasts. Generated M3U was not independently ingested."
+    },
+    {
+      "repository": "broadcastatlas.com/official/cn",
+      "status": "discovery_only",
+      "reason": "10 entries include radio; page explicitly says its listing does not mean broadcaster licensed the directory. Use as a portal-discovery index only."
+    },
+    {
+      "repository": "c77tv.com/china",
+      "status": "discovery_only",
+      "reason": "164 catalogue entries include geo-blocked, non-24/7, low-resolution and questionable metadata. Resolution badges are not ffprobe evidence and page does not establish redistribution permission."
+    },
+    {
+      "repository": "worldradiotv.com/en/tv/country/cn",
+      "status": "discovery_only",
+      "reason": "747 directory entries are a discovery catalogue, not verified public M3U feeds; site says playback only where independently authorized."
+    },
+    {
+      "repository": "IPTV-CN/IPTV",
+      "status": "not_approved",
+      "reason": "Repository describes itself as personal-use based on iptv-org; no rights to republish underlying broadcaster streams established, and sample URLs include plain HTTP/operator-looking feeds."
     }
   ]
 }
