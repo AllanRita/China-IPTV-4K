@@ -50,11 +50,13 @@ class SafetyTests(unittest.TestCase):
         self.assertEqual(canonical_channel_id("CCTV-1", ""),
                          canonical_channel_id("CCTV 1", ""))
 
-    def test_resolution_qualification_requires_1080p(self):
-        self.assertTrue(resolution_qualifies([1920,1080]))
+    def test_resolution_qualification_accepts_native_480p_and_above(self):
         self.assertTrue(resolution_qualifies([3840,2160]))
-        self.assertFalse(resolution_qualifies([1280,720]))
-        self.assertFalse(resolution_qualifies([426,240]))
+        self.assertTrue(resolution_qualifies([2560,1440]))
+        self.assertTrue(resolution_qualifies([1920,1080]))
+        self.assertTrue(resolution_qualifies([1280,720]))
+        self.assertTrue(resolution_qualifies([854,480]))
+        self.assertFalse(resolution_qualifies([640,360]))
         self.assertFalse(resolution_qualifies(None))
 
     @patch("scripts.build_subscription.shutil.which", return_value="/usr/bin/ffprobe")
@@ -68,8 +70,8 @@ class SafetyTests(unittest.TestCase):
     @patch("scripts.build_subscription.subprocess.run")
     def test_probe_accepts_real_video_dimensions(self, run, which):
         run.return_value.returncode = 0
-        run.return_value.stdout = '{"streams":[{"codec_type":"video","width":1920,"height":1080}]}'
-        self.assertEqual(probe("https://example.com/live.m3u8", 5), (True, (1920,1080)))
+        run.return_value.stdout = '{"streams":[{"codec_type":"video","width":1280,"height":720}]}'
+        self.assertEqual(probe("https://example.com/live.m3u8", 5), (True, (1280,720)))
 
     def test_output_extinf_removes_untrusted_tier_metadata(self):
         line = merge_extinf('#EXTINF:-1 x-tier="community" x-status="verified",CCTV-1',
