@@ -1,5 +1,7 @@
 quality:
   preferred_resolution: "3840x2160"
+  minimum_resolution: "854x480"
+  allow_native_480p_and_above: true
   allow_upscale_as_4k: false
   require_explicit_4k_evidence: true
 availability:
