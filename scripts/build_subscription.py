@@ -8,10 +8,9 @@ reports/source-health.json. This is a conservative technical filter, not a
 legal determination or a guarantee of worldwide playback.
 """
 from pathlib import Path
-from urllib.request import Request, urlopen
+from urllib.request import Request, build_opener, HTTPRedirectHandler
 from urllib.parse import urlparse, parse_qsl
-from urllib.error import URLError, HTTPError
-import ipaddress, json, re, shutil, subprocess, sys, time, hashlib
+import ipaddress, json, re, shutil, socket, subprocess, sys, time, hashlib
 
 ROOT=Path(".")
 MANIFEST=ROOT/"sources/approved_sources.json"
@@ -27,11 +26,20 @@ def safe_url(url, https=True):
         p=urlparse(url)
         if p.scheme not in (["https"] if https else ["http","https"]): return False,"scheme_not_allowed"
         if not p.hostname or p.username or p.password: return False,"invalid_host_or_userinfo"
-        if RISK.search(url): return False,"credential_or_signed_url"
+        if RISK.search(url) or any(k.lower() in {"token","auth","password","passwd","cookie","apikey","api_key","signature","sig","session"} for k,_ in parse_qsl(p.query,keep_blank_values=True)):
+            return False,"credential_or_signed_url"
+        if p.hostname.lower() in {"localhost"} or p.hostname.lower().endswith((".localhost",".local",".internal")):
+            return False,"non_public_hostname"
         try:
             ip=ipaddress.ip_address(p.hostname)
-            if not ip.is_global: return False,"non_global_ip"
-        except ValueError: pass
+            addresses=[ip]
+        except ValueError:
+            try:
+                addresses=[ipaddress.ip_address(item[4][0]) for item in socket.getaddrinfo(p.hostname,None)]
+            except Exception:
+                return False,"dns_resolution_failed"
+        if not addresses or any(not addr.is_global for addr in addresses):
+            return False,"non_global_or_mixed_dns"
         if p.port and p.port not in (80,443,8080,8443): return False,"unusual_port"
         return True,"ok"
     except Exception: return False,"malformed_url"
@@ -46,9 +54,18 @@ def parse_m3u(text):
             yield (name or "Unknown").strip(),attrs,line
             name=None; attrs=""
 
+class SafeRedirectHandler(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        ok,reason=safe_url(newurl,https=True)
+        if not ok: raise RuntimeError("unsafe_redirect_"+reason)
+        return super().redirect_request(req,fp,code,msg,headers,newurl)
+
 def fetch(url):
     req=Request(url,headers={"User-Agent":"China-IPTV-4K-maintenance/1.0","Accept":"application/vnd.apple.mpegurl,application/x-mpegURL,text/plain,*/*"})
-    with urlopen(req,timeout=25) as response:
+    opener=build_opener(SafeRedirectHandler())
+    with opener.open(req,timeout=25) as response:
+        final_ok,reason=safe_url(response.geturl(),https=True)
+        if not final_ok: raise RuntimeError("unsafe_final_url_"+reason)
         if response.status!=200: raise RuntimeError("upstream_http_"+str(response.status))
         data=response.read(8*1024*1024+1)
         if len(data)>8*1024*1024: raise RuntimeError("upstream_playlist_too_large")
