@@ -8,6 +8,8 @@ on:
       - "sources/approved_sources.json"
       - "config/maintenance.json"
       - "scripts/build_subscription.py"
+      - "tests/**"
+      - ".github/workflows/update-subscription.yml"
 permissions:
   contents: write
 concurrency:
