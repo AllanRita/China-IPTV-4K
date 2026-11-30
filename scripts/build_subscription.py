@@ -90,10 +90,10 @@ def fetch(url):
         if len(data)>8*1024*1024: raise RuntimeError("upstream_playlist_too_large")
         return data.decode("utf-8-sig","replace")
 
-def resolution_qualifies(res,min_width=1920,min_height=1080):
+def resolution_qualifies(res,min_width=854,min_height=480):
     return bool(res and len(res)>=2 and int(res[0])>=min_width and int(res[1])>=min_height)
 
-def probe(url,timeout,min_width=1920,min_height=1080):
+def probe(url,timeout,min_width=854,min_height=480):
     if not shutil.which("ffprobe"): return False,None
     try:
         p=subprocess.run(["ffprobe","-v","error","-rw_timeout",str(timeout*1000000),
@@ -104,8 +104,8 @@ def probe(url,timeout,min_width=1920,min_height=1080):
         v=next((s for s in data.get("streams",[]) if s.get("codec_type")=="video"),None)
         if not v: return False,None
         width=int(v.get("width") or 0); height=int(v.get("height") or 0)
-        # A stream is not considered playable unless ffprobe can identify a
-        # real video frame size; 0x0 metadata is not a successful probe.
+        # Publish native 854x480 and above; missing/zero dimensions fail.
+        # No upscaling or upstream labels are used as resolution evidence.
         if width < min_width or height < min_height: return False,None
         return True,(width,height)
     except Exception: return False,None
@@ -196,7 +196,10 @@ def main():
     # Merge channels across authors: one canonical tvg-id, unique URLs retained as
     # backup entries. Exact duplicate URLs are emitted once even if many authors list them.
     seen=set(); lines=["#EXTM3U"]
-    for key,(name,attrs,url,is4k) in sorted(entries.items(),key=lambda x:(not x[1][3],canonical_channel_id(x[1][0],x[1][1]),x[1][0].casefold())):
+    for key,(name,attrs,url,is4k) in sorted(entries.items(),key=lambda x:(
+        -(int((current.get(x[0],{}).get("last_resolution") or [0,0])[0]) *
+          int((current.get(x[0],{}).get("last_resolution") or [0,0])[1])),
+        canonical_channel_id(x[1][0],x[1][1]),x[1][0].casefold())):
         if url in seen: continue
         seen.add(url); lines.extend([attrs or f"#EXTINF:-1,{name}",url])
     OUTPUT.parent.mkdir(parents=True,exist_ok=True)
