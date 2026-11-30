@@ -54,6 +54,24 @@ def parse_m3u(text):
             yield (name or "Unknown").strip(),attrs,line
             name=None; attrs=""
 
+def canonical_channel_id(name,attrs):
+    match=re.search(r'tvg-id="([^"]+)"',attrs,re.I)
+    if match and match.group(1).strip():
+        return match.group(1).strip().casefold()
+    value=re.sub(r'[^0-9a-z\u4e00-\u9fff]+','',name.casefold())
+    return value or hashlib.sha256(name.encode()).hexdigest()[:16]
+
+def author_id(source):
+    return source.get("author") or source.get("id","unknown")
+
+def merge_extinf(attrs,channel_id,group):
+    attrs=re.sub(r'\s+x-tier="[^"]*"','',attrs,flags=re.I)
+    attrs=re.sub(r'\s+x-status="[^"]*"','',attrs,flags=re.I)
+    attrs=re.sub(r'\s+x-quality="[^"]*"','',attrs,flags=re.I)
+    attrs=re.sub(r'group-title="[^"]*"','',attrs,flags=re.I)
+    attrs=attrs.replace("#EXTINF:-1",f'#EXTINF:-1 tvg-id="{channel_id}"',1)
+    return attrs.rstrip()+f' group-title="{group}"'
+
 class SafeRedirectHandler(HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         ok,reason=safe_url(newurl,https=True)
@@ -88,7 +106,7 @@ def main():
     cfg=json.loads(CONFIG.read_text())
     manifest=json.loads(MANIFEST.read_text())
     state=json.loads(STATE.read_text()) if STATE.exists() else {"streams":{},"updated_at":None}
-    old=state.get("streams",{}); current={}; entries={}
+    old=state.get("streams",{}); current={}; entries={}; channel_urls={}; channel_meta={}
     min_fail=cfg.get("dead_failures_before_removal",3)
     timeout=cfg.get("probe_timeout_seconds",20)
     for source in manifest.get("sources",[]):
@@ -128,8 +146,13 @@ def main():
             ok,reason=safe_url(url,https=cfg.get("require_https",True))
             if not ok:
                 print("RISK REMOVED",name,reason); continue
-            key=hashlib.sha256((name+"|"+url).encode()).hexdigest()
+            channel_id=canonical_channel_id(name,attrs)
+            key=hashlib.sha256((channel_id+"|"+url).encode()).hexdigest()
             prev=old.get(key,{})
+            source_author=author_id(source)
+            channel_meta.setdefault(channel_id,{"name":name,"authors":set(),"urls":set()})
+            channel_meta[channel_id]["authors"].add(source_author)
+            channel_meta[channel_id]["urls"].add(url)
             healthy,res=probe(url,timeout)
             failures=0 if healthy else int(prev.get("consecutive_failures",0))+1
             current[key]={"name":name,"url":url,"source":source.get("id"),"consecutive_failures":failures,
@@ -138,29 +161,37 @@ def main():
                           "status":"active" if healthy else ("quarantined" if failures>=min_fail else "suspect")}
             if healthy:
                 is4k=bool(res and res[0]>=cfg["four_k_min_width"] and res[1]>=cfg["four_k_min_height"])
-                attrs=re.sub(r'group-title="[^"]*"','',attrs)
-                group=("CCTV" if re.search(r"(CCTV|央视|中央电视台)",name,re.I) else
+                group=("CCTV" if re.search(r"(CCTV|央视|中央电视台|CGTN)",name,re.I) else
                        "Satellite" if re.search(r"(卫视|Satellite)",name,re.I) else
                        "Local" if source.get("country_scope") == "CN" else
                        ("4K" if is4k else "China TV"))
-                attrs=attrs.rstrip()+f' group-title="{group}"'
+                attrs=merge_extinf(attrs,channel_id,group)
                 entries[key]=(name,attrs,url,is4k)
+                channel_urls.setdefault(channel_id,[]).append((key,url,source_author))
             elif failures<min_fail and prev.get("extinf") and prev.get("status")!="quarantined":
                 # Keep last known item until the configured consecutive-failure threshold.
                 current[key]["status"]="grace"
                 entries[key]=(prev.get("name",name),prev.get("extinf",attrs),url,bool(prev.get("is4k")))
+                channel_urls.setdefault(channel_id,[]).append((key,url,source_author))
             else: print("DEAD SOURCE QUARANTINED",name,"failures",failures)
             current[key]["extinf"]=entries[key][1] if key in entries else attrs
             current[key]["is4k"]=entries[key][3] if key in entries else bool(res and res[0]>=cfg["four_k_min_width"] and res[1]>=cfg["four_k_min_height"])
-    # Deduplicate exact URLs, retain one channel label per distinct URL.
+    # Merge channels across authors: one canonical tvg-id, unique URLs retained as
+    # backup entries. Exact duplicate URLs are emitted once even if many authors list them.
     seen=set(); lines=["#EXTM3U"]
-    for key,(name,attrs,url,is4k) in sorted(entries.items(),key=lambda x:x[1][0].casefold()):
+    for key,(name,attrs,url,is4k) in sorted(entries.items(),key=lambda x:(canonical_channel_id(x[1][0],x[1][1]),x[1][0].casefold())):
         if url in seen: continue
         seen.add(url); lines.extend([attrs or f"#EXTINF:-1,{name}",url])
     OUTPUT.parent.mkdir(parents=True,exist_ok=True)
     OUTPUT.write_text("\n".join(lines)+"\n",encoding="utf-8")
+    # Add cross-author and backup-line telemetry to the health report.
+    channel_report={}
+    for channel_id,meta in channel_meta.items():
+        channel_report[channel_id]={"name":meta["name"],"authors":sorted(meta["authors"]),
+                                    "candidate_unique_urls":len(meta["urls"])}
     STATE.parent.mkdir(parents=True,exist_ok=True)
-    STATE.write_text(json.dumps({"updated_at":int(time.time()),"streams":current},ensure_ascii=False,indent=2)+"\n")
+    STATE.write_text(json.dumps({"updated_at":int(time.time()),"streams":current,
+                                 "channels":channel_report},ensure_ascii=False,indent=2)+"\n")
     print("Published",len(seen),"streams to",OUTPUT)
     if not seen: print("No approved, currently playable streams. Playlist remains empty; no unreviewed sources were imported.")
 if __name__=="__main__": main()
