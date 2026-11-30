@@ -12,6 +12,7 @@ A stream is labelled 4K only when ffprobe reads a video stream of at least 3840x
 - ffprobe must identify a video stream and its dimensions.
 - Long-play testing (at least 30 minutes) is a separate manual/automated soak test.
 - A single GitHub-hosted runner only tests its own egress region.
+- Post-build validation must run after the subscription build completes and check the latest committed main playlist, not the pre-build checkout.
 
 ## Global reachability
 To make a global claim, run the same probes from independent, authorized runners in North America, Europe, East Asia, and Southeast Asia. Record timestamp, runner region, DNS/TLS result, first-packet time, probe result, and observed resolution. Do not mark a channel globally available when only one region passed.
