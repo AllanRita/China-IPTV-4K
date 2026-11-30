@@ -1,0 +1,112 @@
+{
+  "version": 1,
+  "policy": "Discovery candidates are research references only. They are not fetched or republished by the production builder unless explicit public redistribution permission is documented and the source is separately approved in approved_sources.json.",
+  "candidates": [
+    {
+      "id": "cs3306-iptv-sources",
+      "repository": "https://github.com/cs3306/IPTV-Sources",
+      "scope": [
+        "CCTV",
+        "satellite",
+        "provincial",
+        "local"
+      ],
+      "reported_features": [
+        "40+ public source collection",
+        "ffprobe checks",
+        "freeze-frame filtering",
+        "two backups per channel",
+        "daily updates"
+      ],
+      "license": "No SPDX license detected from GitHub repository metadata",
+      "rights_status": "unverified",
+      "ingestion_status": "not_approved",
+      "notes": "Useful as a discovery/reference project. Public availability does not grant permission to republish its collected stream URLs."
+    },
+    {
+      "id": "burningc4-chinese-iptv",
+      "repository": "https://github.com/BurningC4/Chinese-IPTV",
+      "scope": [
+        "CCTV"
+      ],
+      "reported_features": [
+        "IPv4 CCTV playlist",
+        "EPG"
+      ],
+      "license": "No SPDX license detected from GitHub repository metadata",
+      "rights_status": "unverified",
+      "ingestion_status": "not_approved",
+      "notes": "README warns its IPv4 source may fail and recommends IPv6. No public redistribution permission verified."
+    },
+    {
+      "id": "zyq1120-iptv-playlist",
+      "repository": "https://github.com/zyq1120/iptv-playlist",
+      "scope": [
+        "China channels",
+        "international channels",
+        "4K candidate"
+      ],
+      "reported_features": [
+        "ffprobe-based verification",
+        "daily maintenance",
+        "4K in separate repository"
+      ],
+      "license": "No SPDX license detected from GitHub repository metadata",
+      "rights_status": "unverified",
+      "ingestion_status": "not_approved",
+      "notes": "Useful for comparing channel names and test methodology. Do not treat the repository's own verification as independent validation."
+    },
+    {
+      "id": "cupid940322-iptv-playlist",
+      "repository": "https://github.com/cupid940322/iptv-playlist",
+      "scope": [
+        "CCTV",
+        "satellite",
+        "local"
+      ],
+      "reported_features": [
+        "daily update",
+        "eja.tv China list",
+        "local channel collection"
+      ],
+      "license": "No SPDX license detected from GitHub repository metadata",
+      "rights_status": "unverified",
+      "ingestion_status": "not_approved",
+      "notes": "Some entries are described as proxied/relinked. Requires source-level authorization review before any republication."
+    },
+    {
+      "id": "best-fan-iptv-sources",
+      "repository": "https://github.com/best-fan/iptv-sources",
+      "scope": [
+        "CCTV",
+        "satellite",
+        "paid channels"
+      ],
+      "reported_features": [
+        "daily checks",
+        "cross-domain checks",
+        "M3U generation"
+      ],
+      "license": "No SPDX license detected from GitHub repository metadata",
+      "rights_status": "unverified",
+      "ingestion_status": "not_approved",
+      "notes": "Includes paid-channel category; exclude paid channels from this project. No public redistribution permission verified."
+    },
+    {
+      "id": "nexonic-iptv",
+      "repository": "https://github.com/nexonic-technologies/nexonic-iptv",
+      "scope": [
+        "international free-to-air channels"
+      ],
+      "reported_features": [
+        "claims official broadcaster streams",
+        "automated checks",
+        "source evidence"
+      ],
+      "license": "No SPDX license detected from GitHub repository metadata",
+      "rights_status": "unverified",
+      "ingestion_status": "not_approved",
+      "notes": "Potential model for evidence-led source admission; China-specific channel eligibility and license/redistribution terms need separate verification."
+    }
+  ]
+}
