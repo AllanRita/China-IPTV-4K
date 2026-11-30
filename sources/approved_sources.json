@@ -1,5 +1,19 @@
 {
   "version": 1,
-  "policy": "Only sources with documented permission for public redistribution may be enabled.",
-  "sources": []
+  "policy": "Only public free-to-air broadcaster streams with a documented official-domain/source record are eligible. Upstream playlist data is CC0 per its NOTICE/data LICENSE. This does not transfer copyright in the underlying broadcast; streams are linked, not hosted. Geo restrictions are respected. Community-tier entries are excluded.",
+  "sources": [
+    {
+      "id": "nexonic-cn-official-curated",
+      "approved": true,
+      "playlist_url": "https://raw.githubusercontent.com/nexonic-technologies/nexonic-iptv/main/playlists/countries/cn.m3u",
+      "rights_evidence": "https://github.com/nexonic-technologies/nexonic-iptv/blob/main/NOTICE.md",
+      "rights_notes": "Upstream NOTICE identifies channel data/playlists as CC0 and documents admission from broadcaster-owned domains; DISCLAIMER states links point to broadcasters' free public viewing streams and geo restrictions must be respected. This is a data/provenance basis, not a transfer of broadcaster copyright.",
+      "scope": [
+        "CCTV+",
+        "CGTN",
+        "Chinese local stations"
+      ],
+      "exclude_community_tier": true
+    }
+  ]
 }
