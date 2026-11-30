@@ -1,0 +1,39 @@
+name: Update consolidated China IPTV subscription
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 */6 * * *"
+  push:
+    paths:
+      - "sources/approved_sources.json"
+      - "config/maintenance.json"
+      - "scripts/build_subscription.py"
+permissions:
+  contents: write
+concurrency:
+  group: china-iptv-subscription
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ffprobe
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - name: Build consolidated playlist and health state
+        run: python scripts/build_subscription.py
+      - name: Validate output syntax
+        run: python scripts/validate_m3u.py playlists/china.m3u
+      - name: Commit updated playlist and health report
+        run: |
+          if ! git diff --quiet -- playlists/china.m3u reports/source-health.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add playlists/china.m3u reports/source-health.json
+            git commit -m "chore: update consolidated IPTV subscription"
+            git push
+          else
+            echo "No playlist or health-state changes"
+          fi
