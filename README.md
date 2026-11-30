@@ -30,7 +30,11 @@
 GitHub Actions 每 6 小时运行统一订阅构建，并在发布前执行单元测试、M3U 语法、潜在凭据泄漏和媒体流检查。单次流探测失败不会立即删除；达到连续失败阈值后才隔离。上游清单临时不可访问时，也会在宽限期内保留已知线路。发布列表为空时，媒体探测门禁会失败，避免把空列表误报为完成。Actions runner 只代表其自身网络出口，不能证明全球可达。
 
 ## 统一订阅地址
-固定地址（当前为空列表，尚不可用于观看）：\n\`https://raw.githubusercontent.com/AllanRita/China-IPTV-4K/main/playlists/china.m3u\`\n\n有明确授权依据的上游加入 \`sources/approved_sources.json\` 后，GitHub Actions 每 6 小时自动整合并更新该地址。
+固定地址（当前为空列表，尚不可用于观看）：
+
+`https://raw.githubusercontent.com/AllanRita/China-IPTV-4K/main/playlists/china.m3u`
+
+有明确授权依据的上游加入 `sources/approved_sources.json` 后，GitHub Actions 每 6 小时自动整合并更新该地址。
 
 ## 4K 判定
 必须由 ffprobe 读取到至少 3840×2160 的真实视频流；不能根据频道名称、标注、图标或拉伸画面认定 4K。
