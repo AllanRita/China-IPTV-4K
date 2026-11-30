@@ -68,7 +68,8 @@ def merge_extinf(attrs,channel_id,group):
     attrs=re.sub(r'\s+x-tier="[^"]*"','',attrs,flags=re.I)
     attrs=re.sub(r'\s+x-status="[^"]*"','',attrs,flags=re.I)
     attrs=re.sub(r'\s+x-quality="[^"]*"','',attrs,flags=re.I)
-    attrs=re.sub(r'group-title="[^"]*"','',attrs,flags=re.I)
+    attrs=re.sub(r'\s+tvg-id="[^"]*"','',attrs,flags=re.I)
+    attrs=re.sub(r'\s+group-title="[^"]*"','',attrs,flags=re.I)
     attrs=attrs.replace("#EXTINF:-1",f'#EXTINF:-1 tvg-id="{channel_id}"',1)
     return attrs.rstrip()+f' group-title="{group}"'
 
@@ -99,7 +100,11 @@ def probe(url,timeout):
         data=json.loads(p.stdout)
         v=next((s for s in data.get("streams",[]) if s.get("codec_type")=="video"),None)
         if not v: return False,None
-        return True,(v.get("width",0),v.get("height",0))
+        width=int(v.get("width") or 0); height=int(v.get("height") or 0)
+        # A stream is not considered playable unless ffprobe can identify a
+        # real video frame size; 0x0 metadata is not a successful probe.
+        if width < 160 or height < 120: return False,None
+        return True,(width,height)
     except Exception: return False,None
 
 def main():
