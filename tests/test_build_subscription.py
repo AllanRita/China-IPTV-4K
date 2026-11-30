@@ -1,6 +1,6 @@
 import unittest
 from unittest.mock import patch
-from scripts.build_subscription import safe_url, parse_m3u, canonical_channel_id, merge_extinf, probe
+from scripts.build_subscription import safe_url, parse_m3u, canonical_channel_id, merge_extinf, probe, resolution_qualifies
 
 class SafetyTests(unittest.TestCase):
     def test_https_public_host_is_accepted(self):
@@ -49,6 +49,15 @@ class SafetyTests(unittest.TestCase):
     def test_fallback_channel_identity_ignores_punctuation(self):
         self.assertEqual(canonical_channel_id("CCTV-1", ""),
                          canonical_channel_id("CCTV 1", ""))
+
+    @patch("scripts.build_subscription.shutil.which", return_value="/usr/bin/ffprobe")
+    @patch("scripts.build_subscription.subprocess.run")
+    def test_resolution_qualification_requires_1080p(self):
+        self.assertTrue(resolution_qualifies([1920,1080]))
+        self.assertTrue(resolution_qualifies([3840,2160]))
+        self.assertFalse(resolution_qualifies([1280,720]))
+        self.assertFalse(resolution_qualifies([426,240]))
+        self.assertFalse(resolution_qualifies(None))
 
     @patch("scripts.build_subscription.shutil.which", return_value="/usr/bin/ffprobe")
     @patch("scripts.build_subscription.subprocess.run")
