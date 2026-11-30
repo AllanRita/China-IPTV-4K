@@ -1,155 +1,227 @@
 {
-  "updated_at": 1796004800,
+  "updated_at": 1796004959,
   "streams": {
-    "2c3f3b8ca731248aba28bd6f61ab7fd02c8f5cf22723cb50b2c1565f3960943f": {
+    "c30f7fb57014dccecaef739c7db4aa83e3252b23b21b26f99b245fe59ba4f3e9": {
       "name": "Baicheng TV",
       "url": "https://stream2.jlntv.cn/baicheng1/sd/live.m3u8",
       "source": "nexonic-cn-official-curated",
       "consecutive_failures": 0,
-      "last_checked": 1796004753,
+      "last_checked": 1796004914,
       "last_resolution": [
         720,
         576
       ],
       "upstream_failures": 0,
       "status": "active",
-      "extinf": "#EXTINF:-1 tvg-id=\"BaichengTV.cn@SD\" tvg-name=\"Baicheng TV\" tvg-country=\"CN\" tvg-language=\"Chinese\" group-title=\"Local\"",
+      "extinf": "#EXTINF:-1 tvg-id=\"baichengtv.cn@sd\" tvg-id=\"BaichengTV.cn@SD\" tvg-name=\"Baicheng TV\" tvg-country=\"CN\" tvg-language=\"Chinese\" group-title=\"Local\"",
       "is4k": false
     },
-    "e292a77b6fb31ba55da148740304266e0b00d2fc3330ae1c2ba138845fd41858": {
+    "f923fb059d3cabdb78c536c554b3a8ab49144e019adf6a2c0e7b66d5f4df4de1": {
       "name": "CCTV+ 1",
       "url": "https://cd-live-stream.news.cctvplus.com/live/smil:CHANNEL1.smil/playlist.m3u8",
       "source": "nexonic-cn-official-curated",
       "consecutive_failures": 0,
-      "last_checked": 1796004759,
+      "last_checked": 1796004920,
       "last_resolution": [
-        426,
-        240
+        0,
+        0
       ],
       "upstream_failures": 0,
       "status": "active",
-      "extinf": "#EXTINF:-1 tvg-id=\"CCTVPlus1.cn@SD\" tvg-name=\"CCTV+ 1\" tvg-country=\"CN\" tvg-language=\"Chinese\" group-title=\"CCTV\"",
+      "extinf": "#EXTINF:-1 tvg-id=\"cctvplus1.cn@sd\" tvg-id=\"CCTVPlus1.cn@SD\" tvg-name=\"CCTV+ 1\" tvg-country=\"CN\" tvg-language=\"Chinese\" group-title=\"CCTV\"",
       "is4k": false
     },
-    "5d6c614e704333cc7505482478064cbe894727a960e60d9d8360f3e90d530add": {
+    "52420e5ad88111fc6985fe5bee48e83ce3a7cb20672a99f28a10a0eb3f880e4e": {
       "name": "CCTV+ 2",
       "url": "https://cd-live-stream.news.cctvplus.com/live/smil:CHANNEL2.smil/playlist.m3u8",
       "source": "nexonic-cn-official-curated",
       "consecutive_failures": 0,
-      "last_checked": 1796004763,
+      "last_checked": 1796004924,
       "last_resolution": [
         426,
         240
       ],
       "upstream_failures": 0,
       "status": "active",
-      "extinf": "#EXTINF:-1 tvg-id=\"CCTVPlus2.cn@SD\" tvg-name=\"CCTV+ 2\" tvg-country=\"CN\" tvg-language=\"Chinese\" group-title=\"CCTV\"",
+      "extinf": "#EXTINF:-1 tvg-id=\"cctvplus2.cn@sd\" tvg-id=\"CCTVPlus2.cn@SD\" tvg-name=\"CCTV+ 2\" tvg-country=\"CN\" tvg-language=\"Chinese\" group-title=\"CCTV\"",
       "is4k": false
     },
-    "e49a42ad1cc762c56092f14ee5f0ba66d066ae63eb30f88db717e95ab80e6cda": {
+    "455a63076db12ca4f77a4c8c0374a8ed43625972842d2376fe007adf2f19f7b1": {
       "name": "CGTN",
       "url": "https://english-livebkali.cgtn.com/live/encgtn.m3u8",
       "source": "nexonic-cn-official-curated",
       "consecutive_failures": 0,
-      "last_checked": 1796004768,
+      "last_checked": 1796004930,
       "last_resolution": [
         1920,
         1080
       ],
       "upstream_failures": 0,
       "status": "active",
-      "extinf": "#EXTINF:-1 tvg-id=\"CGTN.cn@SD\" tvg-name=\"CGTN\" tvg-country=\"CN\" tvg-language=\"English\" group-title=\"Local\"",
+      "extinf": "#EXTINF:-1 tvg-id=\"cgtn.cn@sd\" tvg-id=\"CGTN.cn@SD\" tvg-name=\"CGTN\" tvg-country=\"CN\" tvg-language=\"English\" group-title=\"CCTV\"",
       "is4k": false
     },
-    "10133e4065a5fc9da873d7b2d2b266780f8ddf16d9b1621a587ffb2529081e30": {
+    "3efb74b76e16aef8d2cca729a8b9e9fabb82e3e71a797916afbbf4dac77b5b33": {
       "name": "CGTN Documentary",
       "url": "https://english-livebkali.cgtn.com/live/doccgtn.m3u8",
       "source": "nexonic-cn-official-curated",
       "consecutive_failures": 0,
-      "last_checked": 1796004774,
+      "last_checked": 1796004936,
       "last_resolution": [
         1920,
         1080
       ],
       "upstream_failures": 0,
       "status": "active",
-      "extinf": "#EXTINF:-1 tvg-id=\"CGTNDocumentary.cn@SD\" tvg-name=\"CGTN Documentary\" tvg-country=\"CN\" tvg-language=\"English\" group-title=\"Local\"",
+      "extinf": "#EXTINF:-1 tvg-id=\"cgtndocumentary.cn@sd\" tvg-id=\"CGTNDocumentary.cn@SD\" tvg-name=\"CGTN Documentary\" tvg-country=\"CN\" tvg-language=\"English\" group-title=\"CCTV\"",
       "is4k": false
     },
-    "d4a9d078447f54a84d1ede91435257d1c80ee83c7719e3e95ab6b8a41df9c879": {
+    "ef84a9de10a0c9796cc25994d387a1c7923f784b5d29a6881d1cfaf557d47aa7": {
       "name": "Dongguan Comprehensive News Channel",
       "url": "https://stream.sun0769.com/dgrtv1/mp4tv1_800/index.m3u8",
       "source": "nexonic-cn-official-curated",
       "consecutive_failures": 0,
-      "last_checked": 1796004782,
+      "last_checked": 1796004940,
       "last_resolution": [
         1280,
         720
       ],
       "upstream_failures": 0,
       "status": "active",
-      "extinf": "#EXTINF:-1 tvg-id=\"DongguanComprehensiveNewsChannel.cn@SD\" tvg-name=\"Dongguan Comprehensive News Channel\" tvg-country=\"CN\" tvg-language=\"Chinese\" group-title=\"Local\"",
+      "extinf": "#EXTINF:-1 tvg-id=\"dongguancomprehensivenewschannel.cn@sd\" tvg-id=\"DongguanComprehensiveNewsChannel.cn@SD\" tvg-name=\"Dongguan Comprehensive News Channel\" tvg-country=\"CN\" tvg-language=\"Chinese\" group-title=\"Local\"",
       "is4k": false
     },
-    "794acb925216c1e1fb75c47d39f02777b0c74b7229fbcfe0ca692c0684f42950": {
+    "b3a59a9daeee168ac5848562d5421b82b1d391864f328c2051a18a12349384fb": {
       "name": "Guangzhou TV",
       "url": "https://tencentplaybusiness.gztv.com/live/zonghes.m3u8",
       "source": "nexonic-cn-official-curated",
       "consecutive_failures": 0,
-      "last_checked": 1796004787,
+      "last_checked": 1796004944,
       "last_resolution": [
         1280,
         720
       ],
       "upstream_failures": 0,
       "status": "active",
-      "extinf": "#EXTINF:-1 tvg-id=\"GuangzhouTV.cn@SD\" tvg-name=\"Guangzhou TV\" tvg-country=\"CN\" tvg-language=\"Chinese\" group-title=\"Local\"",
+      "extinf": "#EXTINF:-1 tvg-id=\"guangzhoutv.cn@sd\" tvg-id=\"GuangzhouTV.cn@SD\" tvg-name=\"Guangzhou TV\" tvg-country=\"CN\" tvg-language=\"Chinese\" group-title=\"Local\"",
       "is4k": false
     },
-    "068e3ab3078600c7585281c1c2216dee95fc5838c6b19ea5934e15fe3f97337a": {
+    "af9802802e8ef8cde3fbe56d9727e3f6e8d004e5b269a10b893b1e8609bc3ed9": {
       "name": "Harbin Comprehensive News Channel",
       "url": "https://stream.hrbtv.net/xwzh/playlist.m3u8?_upt=ef41dd531755913594",
       "source": "nexonic-cn-official-curated",
       "consecutive_failures": 0,
-      "last_checked": 1796004791,
+      "last_checked": 1796004949,
       "last_resolution": [
         640,
         480
       ],
       "upstream_failures": 0,
       "status": "active",
-      "extinf": "#EXTINF:-1 tvg-id=\"HarbinComprehensiveNewsChannel.cn@SD\" tvg-name=\"Harbin Comprehensive News Channel\" tvg-country=\"CN\" tvg-language=\"Chinese\" group-title=\"Local\"",
+      "extinf": "#EXTINF:-1 tvg-id=\"harbincomprehensivenewschannel.cn@sd\" tvg-id=\"HarbinComprehensiveNewsChannel.cn@SD\" tvg-name=\"Harbin Comprehensive News Channel\" tvg-country=\"CN\" tvg-language=\"Chinese\" group-title=\"Local\"",
       "is4k": false
     },
-    "059d001d6d646427cc9a01c3c93e47ec206c9a8ae51752f9bb2c4e93e90f93e5": {
+    "462c0f9b50b5a79bae9c7274e5fdd3b9d85bb676ba0c4062675848445d272921": {
       "name": "Harbin Movie Channel",
       "url": "https://stream.hrbtv.net/yspd/playlist.m3u8",
       "source": "nexonic-cn-official-curated",
       "consecutive_failures": 0,
-      "last_checked": 1796004796,
+      "last_checked": 1796004955,
       "last_resolution": [
         640,
         480
       ],
       "upstream_failures": 0,
       "status": "active",
-      "extinf": "#EXTINF:-1 tvg-id=\"HarbinMovieChannel.cn@SD\" tvg-name=\"Harbin Movie Channel\" tvg-country=\"CN\" tvg-language=\"Chinese\" group-title=\"Local\"",
+      "extinf": "#EXTINF:-1 tvg-id=\"harbinmoviechannel.cn@sd\" tvg-id=\"HarbinMovieChannel.cn@SD\" tvg-name=\"Harbin Movie Channel\" tvg-country=\"CN\" tvg-language=\"Chinese\" group-title=\"Local\"",
       "is4k": false
     },
-    "9b024c6e7c8d0036fa40c453eb5e205622ff1013ba95ae0d5c13cb11747d08c5": {
+    "48d586918f5518c4a10a5bbf59cd9d6138aed62da3780e08e161703ca1cb6c58": {
       "name": "Jiangsu Public & News Channel",
       "url": "https://jiangning-tv-playing-t.cm.jstv.com/jiangning-tv/jnxwzh.m3u8",
       "source": "nexonic-cn-official-curated",
       "consecutive_failures": 0,
-      "last_checked": 1796004800,
+      "last_checked": 1796004959,
       "last_resolution": [
         720,
         480
       ],
       "upstream_failures": 0,
       "status": "active",
-      "extinf": "#EXTINF:-1 tvg-id=\"JiangsuPublicNewsChannel.cn@SD\" tvg-name=\"Jiangsu Public & News Channel\" tvg-country=\"CN\" tvg-language=\"Chinese\" group-title=\"Local\"",
+      "extinf": "#EXTINF:-1 tvg-id=\"jiangsupublicnewschannel.cn@sd\" tvg-id=\"JiangsuPublicNewsChannel.cn@SD\" tvg-name=\"Jiangsu Public & News Channel\" tvg-country=\"CN\" tvg-language=\"Chinese\" group-title=\"Local\"",
       "is4k": false
+    }
+  },
+  "channels": {
+    "baichengtv.cn@sd": {
+      "name": "Baicheng TV",
+      "authors": [
+        "nexonic-cn-official-curated"
+      ],
+      "candidate_unique_urls": 1
+    },
+    "cctvplus1.cn@sd": {
+      "name": "CCTV+ 1",
+      "authors": [
+        "nexonic-cn-official-curated"
+      ],
+      "candidate_unique_urls": 1
+    },
+    "cctvplus2.cn@sd": {
+      "name": "CCTV+ 2",
+      "authors": [
+        "nexonic-cn-official-curated"
+      ],
+      "candidate_unique_urls": 1
+    },
+    "cgtn.cn@sd": {
+      "name": "CGTN",
+      "authors": [
+        "nexonic-cn-official-curated"
+      ],
+      "candidate_unique_urls": 1
+    },
+    "cgtndocumentary.cn@sd": {
+      "name": "CGTN Documentary",
+      "authors": [
+        "nexonic-cn-official-curated"
+      ],
+      "candidate_unique_urls": 1
+    },
+    "dongguancomprehensivenewschannel.cn@sd": {
+      "name": "Dongguan Comprehensive News Channel",
+      "authors": [
+        "nexonic-cn-official-curated"
+      ],
+      "candidate_unique_urls": 1
+    },
+    "guangzhoutv.cn@sd": {
+      "name": "Guangzhou TV",
+      "authors": [
+        "nexonic-cn-official-curated"
+      ],
+      "candidate_unique_urls": 1
+    },
+    "harbincomprehensivenewschannel.cn@sd": {
+      "name": "Harbin Comprehensive News Channel",
+      "authors": [
+        "nexonic-cn-official-curated"
+      ],
+      "candidate_unique_urls": 1
+    },
+    "harbinmoviechannel.cn@sd": {
+      "name": "Harbin Movie Channel",
+      "authors": [
+        "nexonic-cn-official-curated"
+      ],
+      "candidate_unique_urls": 1
+    },
+    "jiangsupublicnewschannel.cn@sd": {
+      "name": "Jiangsu Public & News Channel",
+      "authors": [
+        "nexonic-cn-official-curated"
+      ],
+      "candidate_unique_urls": 1
     }
   }
 }
