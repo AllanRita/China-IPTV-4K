@@ -27,7 +27,7 @@
 公开可访问不代表获得转播或再发布授权。只发布官方公开或有明确授权依据的源；不绕过 DRM、付费墙、登录或地域限制。不得提交账号、密码、Cookie、签名 URL 或其他访问凭据。
 
 ## 自动检查
-GitHub Actions 每日检查 M3U 语法、潜在凭据泄漏和已发布媒体流。发布列表为空时，媒体探测门禁会失败，避免把空列表误报为完成。Actions runner 只代表其自身网络出口，不能证明全球可达。
+GitHub Actions 每 6 小时运行统一订阅构建，并在发布前执行单元测试、M3U 语法、潜在凭据泄漏和媒体流检查。单次流探测失败不会立即删除；达到连续失败阈值后才隔离。上游清单临时不可访问时，也会在宽限期内保留已知线路。发布列表为空时，媒体探测门禁会失败，避免把空列表误报为完成。Actions runner 只代表其自身网络出口，不能证明全球可达。
 
 ## 统一订阅地址
 固定地址（当前为空列表，尚不可用于观看）：\n\`https://raw.githubusercontent.com/AllanRita/China-IPTV-4K/main/playlists/china.m3u\`\n\n有明确授权依据的上游加入 \`sources/approved_sources.json\` 后，GitHub Actions 每 6 小时自动整合并更新该地址。
