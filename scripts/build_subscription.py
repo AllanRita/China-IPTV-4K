@@ -90,10 +90,10 @@ def fetch(url):
         if len(data)>8*1024*1024: raise RuntimeError("upstream_playlist_too_large")
         return data.decode("utf-8-sig","replace")
 
-def resolution_qualifies(res,min_width=854,min_height=480):
+def resolution_qualifies(res,min_width=1920,min_height=1080):
     return bool(res and len(res)>=2 and int(res[0])>=min_width and int(res[1])>=min_height)
 
-def probe(url,timeout,min_width=854,min_height=480):
+def probe(url,timeout,min_width=1920,min_height=1080):
     if not shutil.which("ffprobe"): return False,None
     try:
         p=subprocess.run(["ffprobe","-v","error","-rw_timeout",str(timeout*1000000),
@@ -104,7 +104,7 @@ def probe(url,timeout,min_width=854,min_height=480):
         v=next((s for s in data.get("streams",[]) if s.get("codec_type")=="video"),None)
         if not v: return False,None
         width=int(v.get("width") or 0); height=int(v.get("height") or 0)
-        # Publish native 854x480 and above; missing/zero dimensions fail.
+        # Publish native 1920x1080 and above; missing/zero dimensions fail.
         # No upscaling or upstream labels are used as resolution evidence.
         if width < min_width or height < min_height: return False,None
         return True,(width,height)
