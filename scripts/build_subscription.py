@@ -11,7 +11,7 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 from urllib.parse import urlparse, parse_qsl
 from urllib.error import URLError, HTTPError
-import ipaddress, json, re, shutil, subprocess, sys, time
+import ipaddress, json, re, shutil, subprocess, sys, time, hashlib
 
 ROOT=Path(".")
 MANIFEST=ROOT/"sources/approved_sources.json"
@@ -83,18 +83,33 @@ def main():
         ok,reason=safe_url(feed,https=True)
         if not ok: print("REJECT upstream",source.get("id"),reason); continue
         try: text=fetch(feed)
-        except Exception as e: print("UPSTREAM ERROR",source.get("id"),str(e)[:160]); continue
+        except Exception as e:
+            print("UPSTREAM ERROR",source.get("id"),str(e)[:160])
+            # An unavailable upstream is not proof that every stream is dead.
+            # Retain its previously known entries for up to the same failure grace period.
+            for key,prev in old.items():
+                if prev.get("source") != source.get("id"): continue
+                failures=int(prev.get("upstream_failures",0))+1
+                item=dict(prev)
+                item["upstream_failures"]=failures
+                item["last_checked"]=int(time.time())
+                item["status"]="upstream_grace" if failures<min_fail else "upstream_quarantined"
+                current[key]=item
+                if failures<min_fail and prev.get("url") and prev.get("extinf"):
+                    entries[key]=(prev.get("name","Unknown"),prev["extinf"],prev["url"],bool(prev.get("is4k")))
+            continue
         for name,attrs,url in parse_m3u(text):
             if not CHINA.search(name+" "+attrs): continue
             ok,reason=safe_url(url,https=cfg.get("require_https",True))
             if not ok:
                 print("RISK REMOVED",name,reason); continue
-            key=__import__("hashlib").sha256((name+"|"+url).encode()).hexdigest()
+            key=hashlib.sha256((name+"|"+url).encode()).hexdigest()
             prev=old.get(key,{})
             healthy,res=probe(url,timeout)
             failures=0 if healthy else int(prev.get("consecutive_failures",0))+1
             current[key]={"name":name,"url":url,"source":source.get("id"),"consecutive_failures":failures,
                           "last_checked":int(time.time()),"last_resolution":list(res) if res else None,
+                          "upstream_failures":0,
                           "status":"active" if healthy else ("quarantined" if failures>=min_fail else "suspect")}
             if healthy:
                 is4k=bool(res and res[0]>=cfg["four_k_min_width"] and res[1]>=cfg["four_k_min_height"])
@@ -107,8 +122,8 @@ def main():
                 current[key]["status"]="grace"
                 entries[key]=(prev.get("name",name),prev.get("extinf",attrs),url,bool(prev.get("is4k")))
             else: print("DEAD SOURCE QUARANTINED",name,"failures",failures)
-            current[key]["extinf"]=attrs
-            current[key]["is4k"]=bool(res and res[0]>=cfg["four_k_min_width"] and res[1]>=cfg["four_k_min_height"])
+            current[key]["extinf"]=entries[key][1] if key in entries else attrs
+            current[key]["is4k"]=entries[key][3] if key in entries else bool(res and res[0]>=cfg["four_k_min_width"] and res[1]>=cfg["four_k_min_height"])
     # Deduplicate exact URLs, retain one channel label per distinct URL.
     seen=set(); lines=["#EXTM3U"]
     for key,(name,attrs,url,is4k) in sorted(entries.items(),key=lambda x:x[1][0].casefold()):
