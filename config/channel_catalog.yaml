@@ -1,12 +1,118 @@
-# Only add a channel after its source and usage rights have been reviewed.
-# 4K requires independently confirmed 3840x2160 video from ffprobe.
-channels: []
-# Example (do not copy without evidence):
-# - id: cctv4k
-#   name: CCTV-4K
-#   category: cctv
-#   source_url: https://official.example/authorized/live.m3u8
-#   authorization: verified
-#   authorization_evidence: https://official.example/terms-or-live-page
-#   resolution: 3840x2160
-#   tested_regions: [North America, Europe, East Asia, Southeast Asia]
+# National channel inventory. Inventory entries are NOT production stream approvals.
+# No source_url is populated until the exact stream has documented redistribution permission,
+# passes ffprobe at native >=1920x1080, and passes the applicable regional tests.
+inventory_version: 1
+updated_at: "2026-11-30"
+sources:
+  - id: nrta-broadcaster-directory
+    url: "https://www.nrta.gov.cn/col/col69/"
+    scope: "Official broadcaster/channel directory; includes prefecture-level and county-level registers"
+    last_published: "2026-10-14"
+  - id: satellite-live-center-national-tv
+    url: "https://www.huhutv.com.cn/col/col955/index.html"
+    scope: "National coverage television channel lineup"
+  - id: nrta-uhd-launch
+    url: "https://www.nrta.gov.cn/art/2025/9/28/art_112_71652.html"
+    scope: "Official announcement of provincial satellite UHD channel launches"
+  - id: cctv-profile
+    url: "https://www.cctv.cn/profile/intro.html"
+    scope: "CCTV public channel profile; legacy channel description, verify current status before stream admission"
+policy:
+  inventory_is_not_approval: true
+  source_url_required_for_production: true
+  minimum_native_resolution: "1920x1080"
+  preferred_native_resolution: "3840x2160"
+  require_ffprobe: true
+  require_documented_redistribution_basis: true
+  require_region_tests: ["North America", "Europe", "East Asia", "Southeast Asia"]
+  no_credentials_signed_urls_drm_or_geo_bypass: true
+channels:
+  # CCTV public-service channel inventory based on the broadcaster profile.
+  - {id: cctv1, name: "CCTV-1 综合", category: cctv, coverage: national, source_status: inventory_only}
+  - {id: cctv2, name: "CCTV-2 财经", category: cctv, coverage: national, source_status: inventory_only}
+  - {id: cctv3, name: "CCTV-3 综艺", category: cctv, coverage: national, source_status: inventory_only}
+  - {id: cctv4, name: "CCTV-4 中文国际", category: cctv, coverage: international, source_status: inventory_only}
+  - {id: cctv5, name: "CCTV-5 体育", category: cctv, coverage: national, source_status: inventory_only}
+  - {id: cctv6, name: "CCTV-6 电影", category: cctv, coverage: national, source_status: inventory_only}
+  - {id: cctv7, name: "CCTV-7 国防军事/农业农村", category: cctv, coverage: national, source_status: inventory_only}
+  - {id: cctv8, name: "CCTV-8 电视剧", category: cctv, coverage: national, source_status: inventory_only}
+  - {id: cctv9, name: "CCTV-9 纪录", category: cctv, coverage: national, source_status: inventory_only}
+  - {id: cctv10, name: "CCTV-10 科教", category: cctv, coverage: national, source_status: inventory_only}
+  - {id: cctv11, name: "CCTV-11 戏曲", category: cctv, coverage: national, source_status: inventory_only}
+  - {id: cctv12, name: "CCTV-12 社会与法", category: cctv, coverage: national, source_status: inventory_only}
+  - {id: cctv13, name: "CCTV-13 新闻", category: cctv, coverage: national, source_status: inventory_only}
+  - {id: cctv14, name: "CCTV-14 少儿", category: cctv, coverage: national, source_status: inventory_only}
+  - {id: cctv15, name: "CCTV-15 音乐", category: cctv, coverage: national, source_status: inventory_only}
+  - {id: cctv16, name: "CCTV-16 奥林匹克", category: cctv, coverage: national, source_status: inventory_only}
+  - {id: cctv17, name: "CCTV-17 农业农村", category: cctv, coverage: national, source_status: inventory_only}
+  # Satellite channels listed by the national satellite live-TV service.
+  - {id: bjws, name: "北京卫视", category: satellite, coverage: national, source_status: inventory_only}
+  - {id: tjws, name: "天津卫视", category: satellite, coverage: national, source_status: inventory_only}
+  - {id: hebws, name: "河北卫视", category: satellite, coverage: national, source_status: inventory_only}
+  - {id: sxws, name: "山西卫视", category: satellite, coverage: national, source_status: inventory_only}
+  - {id: nmgws, name: "内蒙古卫视", category: satellite, coverage: national, source_status: inventory_only}
+  - {id: lnws, name: "辽宁卫视", category: satellite, coverage: national, source_status: inventory_only}
+  - {id: jlws, name: "吉林卫视", category: satellite, coverage: national, source_status: inventory_only}
+  - {id: hljws, name: "黑龙江卫视", category: satellite, coverage: national, source_status: inventory_only}
+  - {id: dfws, name: "东方卫视", category: satellite, coverage: national, source_status: inventory_only}
+  - {id: jsws, name: "江苏卫视", category: satellite, coverage: national, source_status: inventory_only}
+  - {id: zjws, name: "浙江卫视", category: satellite, coverage: national, source_status: inventory_only}
+  - {id: ahws, name: "安徽卫视", category: satellite, coverage: national, source_status: inventory_only}
+  - {id: fjdnws, name: "福建东南卫视", category: satellite, coverage: national, source_status: inventory_only}
+  - {id: jxws, name: "江西卫视", category: satellite, coverage: national, source_status: inventory_only}
+  - {id: sdws, name: "山东卫视", category: satellite, coverage: national, source_status: inventory_only}
+  - {id: hnws, name: "河南卫视", category: satellite, coverage: national, source_status: inventory_only}
+  - {id: hubws, name: "湖北卫视", category: satellite, coverage: national, source_status: inventory_only}
+  - {id: hunws, name: "湖南卫视", category: satellite, coverage: national, source_status: inventory_only}
+  - {id: gdws, name: "广东卫视", category: satellite, coverage: national, source_status: inventory_only}
+  - {id: gxws, name: "广西卫视", category: satellite, coverage: national, source_status: inventory_only}
+  - {id: hainws, name: "海南卫视", category: satellite, coverage: national, source_status: inventory_only}
+  - {id: cqws, name: "重庆卫视", category: satellite, coverage: national, source_status: inventory_only}
+  - {id: scws, name: "四川卫视", category: satellite, coverage: national, source_status: inventory_only}
+  - {id: gzws, name: "贵州卫视", category: satellite, coverage: national, source_status: inventory_only}
+  - {id: ynws, name: "云南卫视", category: satellite, coverage: national, source_status: inventory_only}
+  - {id: xzws, name: "西藏卫视", category: satellite, coverage: national, source_status: inventory_only}
+  - {id: sx2ws, name: "陕西卫视", category: satellite, coverage: national, source_status: inventory_only}
+  - {id: gsws, name: "甘肃卫视", category: satellite, coverage: national, source_status: inventory_only}
+  - {id: qhws, name: "青海卫视", category: satellite, coverage: national, source_status: inventory_only}
+  - {id: nxws, name: "宁夏卫视", category: satellite, coverage: national, source_status: inventory_only}
+  - {id: xjws, name: "新疆卫视", category: satellite, coverage: national, source_status: inventory_only}
+  - {id: btws, name: "兵团卫视", category: satellite, coverage: national, source_status: inventory_only}
+  - {id: szws, name: "深圳卫视", category: satellite, coverage: national, source_status: inventory_only}
+  - {id: ybws, name: "延边卫视", category: satellite, coverage: national, source_status: inventory_only}
+  - {id: nlyws, name: "农林卫视", category: satellite, coverage: national, source_status: inventory_only}
+  - {id: nmgmy, name: "内蒙古蒙语频道", category: satellite, coverage: national, source_status: inventory_only}
+  - {id: sc_kangba, name: "四川康巴卫视", category: satellite, coverage: national, source_status: inventory_only}
+  - {id: xz_zang, name: "西藏藏语频道", category: satellite, coverage: national, source_status: inventory_only}
+  - {id: qh_zang, name: "青海藏语频道", category: satellite, coverage: national, source_status: inventory_only}
+  - {id: xj_uyghur, name: "新疆维语频道", category: satellite, coverage: national, source_status: inventory_only}
+  - {id: xj_kazakh, name: "新疆哈语频道", category: satellite, coverage: national, source_status: inventory_only}
+  # Regional satellite / special-interest television channels listed by the same service.
+  - {id: sansha_tv, name: "三沙卫视", category: satellite, coverage: regional, source_status: inventory_only}
+  - {id: xz_changdu, name: "昌都综合", category: local, coverage: regional, source_status: inventory_only}
+  - {id: xz_lhasa, name: "拉萨藏语综合", category: local, coverage: regional, source_status: inventory_only}
+  - {id: nx_public, name: "宁夏公共", category: local, coverage: regional, source_status: inventory_only}
+  - {id: nx_culture, name: "宁夏文旅", category: local, coverage: regional, source_status: inventory_only}
+  - {id: xz_shannan, name: "山南综合", category: local, coverage: regional, source_status: inventory_only}
+  - {id: nmg_news, name: "内蒙古新闻综合", category: local, coverage: regional, source_status: inventory_only}
+  - {id: nmg_economy, name: "内蒙古经济生活", category: local, coverage: regional, source_status: inventory_only}
+  - {id: nmg_agri, name: "内蒙古农牧频道", category: local, coverage: regional, source_status: inventory_only}
+  - {id: nmg_culture, name: "内蒙古文体娱乐", category: local, coverage: regional, source_status: inventory_only}
+  - {id: nmg_kids, name: "内蒙古少儿", category: local, coverage: regional, source_status: inventory_only}
+  - {id: sc_rural, name: "四川乡村", category: local, coverage: regional, source_status: inventory_only}
+  - {id: xz_linzhi, name: "林芝综合频道", category: local, coverage: regional, source_status: inventory_only}
+  # UHD channel variants confirmed as launched by NRTA; this is NOT proof of an open M3U feed.
+  - {id: bjws_uhd, name: "北京卫视4K", category: satellite_uhd, coverage: national, native_resolution_target: "3840x2160", source_status: inventory_only}
+  - {id: dfws_uhd, name: "东方卫视4K", category: satellite_uhd, coverage: national, native_resolution_target: "3840x2160", source_status: inventory_only}
+  - {id: jsws_uhd, name: "江苏卫视4K", category: satellite_uhd, coverage: national, native_resolution_target: "3840x2160", source_status: inventory_only}
+  - {id: zjws_uhd, name: "浙江卫视4K", category: satellite_uhd, coverage: national, native_resolution_target: "3840x2160", source_status: inventory_only}
+  - {id: sdws_uhd, name: "山东卫视4K", category: satellite_uhd, coverage: national, native_resolution_target: "3840x2160", source_status: inventory_only}
+  - {id: hunws_uhd, name: "湖南卫视4K", category: satellite_uhd, coverage: national, native_resolution_target: "3840x2160", source_status: inventory_only}
+  - {id: scws_uhd, name: "四川卫视4K", category: satellite_uhd, coverage: national, native_resolution_target: "3840x2160", source_status: inventory_only}
+  - {id: gdws_uhd, name: "广东卫视4K", category: satellite_uhd, coverage: national, native_resolution_target: "3840x2160", source_status: inventory_only}
+  - {id: szws_uhd, name: "深圳卫视4K", category: satellite_uhd, coverage: national, native_resolution_target: "3840x2160", source_status: inventory_only}
+local_inventory:
+  authoritative_directory: "https://www.nrta.gov.cn/col/col69/"
+  latest_known_register: "2026-09-30"
+  latest_register_published: "2026-10-14"
+  note: "Use the NRTA prefecture-level and county-level broadcaster/channel spreadsheets as the denominator. Do not guess or manually fabricate a complete local-station list; import and normalize the official register before claiming local coverage."
