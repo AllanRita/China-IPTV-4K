@@ -13,5 +13,7 @@
   "four_k_min_width": 3840,
   "four_k_min_height": 2160,
   "playlist": "playlists/china.m3u",
-  "state_file": "reports/source-health.json"
+  "state_file": "reports/source-health.json",
+  "minimum_video_width": 1920,
+  "minimum_video_height": 1080
 }
