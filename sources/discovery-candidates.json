@@ -108,5 +108,33 @@
       "ingestion_status": "not_approved",
       "notes": "Potential model for evidence-led source admission; China-specific channel eligibility and license/redistribution terms need separate verification."
     }
+  ],
+  "reviewed_at": "2026-11-30",
+  "review_notes": [
+    {
+      "repository": "cs3306/IPTV-Sources",
+      "status": "not_approved",
+      "reason": "No LICENSE file found. README describes collection from 40+ public sources and aggregation, but public availability is not permission to republish underlying broadcaster streams."
+    },
+    {
+      "repository": "BurningC4/Chinese-IPTV",
+      "status": "not_approved",
+      "reason": "No LICENSE file found. README warns its IPv4 source recently stopped working and recommends IPv6; no global reachability or redistribution permission established."
+    },
+    {
+      "repository": "zyq1120/iptv-playlist",
+      "status": "not_approved",
+      "reason": "No LICENSE file found. README describes many ffprobe-checked streams and separate 4K list, but no redistribution permission for underlying broadcasts established."
+    },
+    {
+      "repository": "cupid940322/iptv-playlist",
+      "status": "not_approved",
+      "reason": "No LICENSE file found. README identifies third-party proxy/relink sources, ISP-specific multicast/unicast feeds and region/network restrictions; not suitable for a global public playlist without permission."
+    },
+    {
+      "repository": "best-fan/iptv-sources",
+      "status": "not_approved",
+      "reason": "README displays an MIT badge but repository LICENSE file was not found. It includes paid-channel category; exclude paid channels. No rights evidence for the underlying streams established."
+    }
   ]
 }
