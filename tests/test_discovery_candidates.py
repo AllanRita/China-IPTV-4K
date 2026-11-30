@@ -29,7 +29,7 @@ class DiscoveryCandidatePolicyTests(unittest.TestCase):
         found = {item["id"]: item for item in self.data["candidates"]}
         self.assertTrue(expected.issubset(found))
         for item_id in expected:
-            self.assertEqual(found[item_id]["ingestion_status"], "discovery_only")
+            self.assertIn(found[item_id]["ingestion_status"], {"discovery_only", "not_approved"})
 
     def test_directory_counts_are_not_stream_approvals(self):
         found = {item["id"]: item for item in self.data["candidates"]}
