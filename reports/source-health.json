@@ -1,15 +1,18 @@
 {
-  "updated_at": 1796005175,
+  "updated_at": 1796005397,
   "streams": {
     "c30f7fb57014dccecaef739c7db4aa83e3252b23b21b26f99b245fe59ba4f3e9": {
       "name": "Baicheng TV",
       "url": "https://stream2.jlntv.cn/baicheng1/sd/live.m3u8",
       "source": "nexonic-cn-official-curated",
-      "consecutive_failures": 1,
-      "last_checked": 1796005092,
-      "last_resolution": null,
+      "consecutive_failures": 0,
+      "last_checked": 1796005354,
+      "last_resolution": [
+        720,
+        576
+      ],
       "upstream_failures": 0,
-      "status": "grace",
+      "status": "active",
       "extinf": "#EXTINF:-1 tvg-id=\"baichengtv.cn@sd\" tvg-name=\"Baicheng TV\" tvg-country=\"CN\" tvg-language=\"Chinese\" group-title=\"Local\"",
       "is4k": false
     },
@@ -18,7 +21,7 @@
       "url": "https://cd-live-stream.news.cctvplus.com/live/smil:CHANNEL1.smil/playlist.m3u8",
       "source": "nexonic-cn-official-curated",
       "consecutive_failures": 0,
-      "last_checked": 1796005113,
+      "last_checked": 1796005361,
       "last_resolution": [
         426,
         240
@@ -33,7 +36,7 @@
       "url": "https://cd-live-stream.news.cctvplus.com/live/smil:CHANNEL2.smil/playlist.m3u8",
       "source": "nexonic-cn-official-curated",
       "consecutive_failures": 0,
-      "last_checked": 1796005118,
+      "last_checked": 1796005365,
       "last_resolution": [
         426,
         240
@@ -48,7 +51,7 @@
       "url": "https://english-livebkali.cgtn.com/live/encgtn.m3u8",
       "source": "nexonic-cn-official-curated",
       "consecutive_failures": 0,
-      "last_checked": 1796005124,
+      "last_checked": 1796005371,
       "last_resolution": [
         1920,
         1080
@@ -63,7 +66,7 @@
       "url": "https://english-livebkali.cgtn.com/live/doccgtn.m3u8",
       "source": "nexonic-cn-official-curated",
       "consecutive_failures": 0,
-      "last_checked": 1796005130,
+      "last_checked": 1796005377,
       "last_resolution": [
         1920,
         1080
@@ -78,7 +81,7 @@
       "url": "https://stream.sun0769.com/dgrtv1/mp4tv1_800/index.m3u8",
       "source": "nexonic-cn-official-curated",
       "consecutive_failures": 0,
-      "last_checked": 1796005138,
+      "last_checked": 1796005384,
       "last_resolution": [
         1280,
         720
@@ -92,11 +95,14 @@
       "name": "Guangzhou TV",
       "url": "https://tencentplaybusiness.gztv.com/live/zonghes.m3u8",
       "source": "nexonic-cn-official-curated",
-      "consecutive_failures": 1,
-      "last_checked": 1796005150,
-      "last_resolution": null,
+      "consecutive_failures": 0,
+      "last_checked": 1796005388,
+      "last_resolution": [
+        1280,
+        720
+      ],
       "upstream_failures": 0,
-      "status": "grace",
+      "status": "active",
       "extinf": "#EXTINF:-1 tvg-id=\"guangzhoutv.cn@sd\" tvg-name=\"Guangzhou TV\" tvg-country=\"CN\" tvg-language=\"Chinese\" group-title=\"Local\"",
       "is4k": false
     },
@@ -105,7 +111,7 @@
       "url": "https://stream.hrbtv.net/yspd/playlist.m3u8",
       "source": "nexonic-cn-official-curated",
       "consecutive_failures": 0,
-      "last_checked": 1796005164,
+      "last_checked": 1796005393,
       "last_resolution": [
         640,
         480
@@ -119,11 +125,14 @@
       "name": "Jiangsu Public & News Channel",
       "url": "https://jiangning-tv-playing-t.cm.jstv.com/jiangning-tv/jnxwzh.m3u8",
       "source": "nexonic-cn-official-curated",
-      "consecutive_failures": 1,
-      "last_checked": 1796005175,
-      "last_resolution": null,
+      "consecutive_failures": 0,
+      "last_checked": 1796005397,
+      "last_resolution": [
+        720,
+        480
+      ],
       "upstream_failures": 0,
-      "status": "grace",
+      "status": "active",
       "extinf": "#EXTINF:-1 tvg-id=\"jiangsupublicnewschannel.cn@sd\" tvg-name=\"Jiangsu Public & News Channel\" tvg-country=\"CN\" tvg-language=\"Chinese\" group-title=\"Local\"",
       "is4k": false
     }
@@ -173,13 +182,6 @@
     },
     "guangzhoutv.cn@sd": {
       "name": "Guangzhou TV",
-      "authors": [
-        "nexonic-cn-official-curated"
-      ],
-      "candidate_unique_urls": 1
-    },
-    "harbincomprehensivenewschannel.cn@sd": {
-      "name": "Harbin Comprehensive News Channel",
       "authors": [
         "nexonic-cn-official-curated"
       ],
