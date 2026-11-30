@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import patch
 from scripts.build_subscription import safe_url, parse_m3u
 
 class SafetyTests(unittest.TestCase):
@@ -20,6 +21,20 @@ class SafetyTests(unittest.TestCase):
     def test_private_ip_is_rejected(self):
         self.assertEqual(safe_url("https://192.168.1.10/live.m3u8")[1],
                          "non_global_ip")
+
+    @patch("scripts.build_subscription.socket.getaddrinfo")
+    def test_private_dns_resolution_is_rejected(self, resolver):
+        resolver.return_value = [(None,None,None,None,("10.0.0.8",0))]
+        self.assertEqual(safe_url("https://internal.example/live.m3u8")[1],
+                         "non_global_or_mixed_dns")
+
+    @patch("scripts.build_subscription.socket.getaddrinfo")
+    def test_mixed_public_and_private_dns_is_rejected(self, resolver):
+        resolver.return_value = [
+            (None,None,None,None,("8.8.8.8",0)),
+            (None,None,None,None,("192.168.1.5",0)),
+        ]
+        self.assertFalse(safe_url("https://mixed.example/live.m3u8")[0])
 
     def test_m3u_parser_pairs_extinf_and_url(self):
         data = "#EXTM3U\n#EXTINF:-1 group-title=\"CCTV\",CCTV-1\nhttps://example.com/cctv1.m3u8\n"
