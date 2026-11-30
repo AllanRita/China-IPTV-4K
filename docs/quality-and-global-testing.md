@@ -1,5 +1,8 @@
 # Quality gates and global testing
 
+## Resolution policy
+Native 3840x2160 and above is preferred, followed by 2560x1440, 1920x1080, 1280x720, and 854x480. Native 854x480 is the minimum accepted resolution. Lower resolutions, missing video streams, and unknown dimensions are excluded. Every resolution must come from ffprobe on the actual media stream; labels and upscaling are not evidence. The playlist is sorted by measured pixel count within channel identity.
+
 ## 4K definition
 A stream is labelled 4K only when ffprobe reads a video stream of at least 3840x2160. A channel name, logo, URL suffix, or upstream label is not evidence. Upscaling is not native 4K.
 
